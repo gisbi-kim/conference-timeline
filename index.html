@@ -277,12 +277,53 @@
     .timeline-legend .south-america { background: #65a36e; }
     .timeline-legend .middle-east { background: #c79b3d; }
     .timeline-legend .oceania { background: #4f9e9a; }
-    .timeline-legend .africa { background: #c87851; }
-    .timeline-legend .unknown { background: #b4bbb6; }
-    .timeline-legend .past { background: #aeb5b0; }
+    .timeline-legend .africa { background: #b55d4c; }
+    .timeline-legend .unknown {
+      background: #f5f7f6;
+      border: 1.5px dashed #828e87;
+    }
+    .timeline-legend .past {
+      background: #cfd5d1;
+      border: 1px solid #96a09a;
+    }
+
+    .timeline-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fcfdfc;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar-label {
+      margin-right: 4px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .03em;
+    }
+
+    .timeline-toolbar button {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
 
     .timeline-viewport {
-      overflow-x: auto;
+      overflow: auto;
+      max-height: min(78vh, 940px);
       padding: 0 18px 20px 0;
       cursor: grab;
     }
@@ -297,35 +338,68 @@
     }
 
     .timeline {
-      min-width: 1950px;
+      min-width: 2100px;
+    }
+
+    .timeline.hide-2026 {
+      --timeline-years: 4;
+      min-width: 1240px;
+    }
+
+    .timeline.hide-2026 .year-axis > span:first-child,
+    .timeline.hide-2026 .today-pill,
+    .timeline.hide-2026 .timeline-event.past {
+      display: none;
     }
 
     .timeline-axis,
     .timeline-lane {
       display: grid;
-      grid-template-columns: 104px minmax(0, 1fr);
+      grid-template-columns: 124px minmax(0, 1fr);
     }
 
     .timeline-axis {
       position: sticky;
       top: 0;
-      z-index: 3;
+      z-index: 5;
       min-height: 48px;
       background: var(--surface);
+      border-bottom: 2px solid var(--year-line);
+      box-shadow: 0 4px 12px -8px rgba(24, 78, 58, .18);
     }
 
     .axis-spacer {
       position: sticky;
       left: 0;
-      z-index: 5;
+      z-index: 6;
       background: var(--surface);
       border-right: 2px solid var(--year-line);
       box-shadow: 6px 0 10px -8px rgba(24, 78, 58, .22);
     }
 
     .year-axis {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(var(--timeline-years), 1fr);
+    }
+
+    .today-pill {
+      position: absolute;
+      left: 19.34%;
+      bottom: 3px;
+      z-index: 2;
+      transform: translateX(-50%);
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: .6rem;
+      font-style: normal;
+      font-weight: 800;
+      letter-spacing: .02em;
+      line-height: 1.35;
+      pointer-events: none;
+      white-space: nowrap;
     }
 
     .year-axis span {
@@ -334,7 +408,7 @@
       justify-content: center;
       border-right: 2px solid var(--year-line);
       color: var(--green);
-      font-size: .83rem;
+      font-size: .85rem;
       font-weight: 800;
       letter-spacing: .04em;
     }
@@ -342,20 +416,14 @@
     .year-axis span:last-child { border-right: 0; }
 
     .timeline-group + .timeline-group {
-      padding-top: 24px;
+      padding-top: 22px;
     }
 
     .timeline-group-title {
-      position: sticky;
-      left: 0;
-      z-index: 2;
-      width: max-content;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin: 10px 0 5px;
-      padding: 2px 14px 2px 16px;
-      background: var(--surface);
+      display: block;
+      margin: 0 0 6px;
+      padding: 14px 0 6px;
+      border-bottom: 1px solid var(--line);
       color: var(--ink);
       font-size: .77rem;
       font-weight: 800;
@@ -363,11 +431,27 @@
       text-transform: uppercase;
     }
 
-    .timeline-lane { min-height: 58px; }
+    .group-title-text {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      display: inline-block;
+      padding: 0 14px 0 16px;
+      background: var(--surface);
+    }
+
+    .timeline-lane {
+      min-height: 78px;
+      border-bottom: 1px solid #edf1ee;
+    }
+
+    .timeline-lane:last-child {
+      border-bottom: 0;
+    }
 
     .timeline-lane.main-conference {
-      min-height: 62px;
-      margin: 3px 0;
+      min-height: 82px;
+      margin: 4px 0;
       overflow: clip;
       background: linear-gradient(90deg, #eaf7ef, #f8fcf9);
       border: 1px solid #b7d8c3;
@@ -381,19 +465,34 @@
       z-index: 4;
       display: flex;
       align-items: center;
-      padding: 0 10px 0 16px;
+      padding: 0 12px 0 16px;
       background: var(--surface);
       border-right: 2px solid var(--year-line);
       box-shadow: 6px 0 10px -8px rgba(24, 78, 58, .22);
       color: var(--green);
-      font-size: .79rem;
+      font-size: .8rem;
       font-weight: 820;
+      line-height: 1.3;
+    }
+
+    .lane-name small {
+      font-size: .68rem;
+      font-weight: 700;
+      opacity: .82;
+    }
+
+    .timeline-lane:not(.main-conference):hover .lane-name {
+      background: #f5f9f6;
+    }
+
+    .timeline-lane:not(.main-conference):hover .timeline-track {
+      background-color: #fafcfa;
     }
 
     .timeline-lane.main-conference .lane-name {
       gap: 6px;
       padding-left: 16px;
-      padding-right: 8px;
+      padding-right: 10px;
       color: #0d6846;
       background: #ddf2e5;
       border-right-color: #8fbea1;
@@ -420,7 +519,14 @@
     .timeline-track {
       position: relative;
       min-width: 0;
-      background: repeating-linear-gradient(to right, transparent 0 calc(100% / var(--timeline-years) - 2px), var(--year-line) calc(100% / var(--timeline-years) - 2px) calc(100% / var(--timeline-years)));
+      background-image:
+        linear-gradient(to right, transparent calc(19.34% - 1px), rgba(24, 78, 58, .32) calc(19.34% - 1px) calc(19.34% + 1px), transparent calc(19.34% + 1px)),
+        repeating-linear-gradient(to right, transparent 0 calc(100% / var(--timeline-years) - 2px), var(--year-line) calc(100% / var(--timeline-years) - 2px) calc(100% / var(--timeline-years)));
+    }
+
+    .timeline.hide-2026 .timeline-track {
+      background-image:
+        repeating-linear-gradient(to right, transparent 0 calc(100% / var(--timeline-years) - 2px), var(--year-line) calc(100% / var(--timeline-years) - 2px) calc(100% / var(--timeline-years)));
     }
 
     .timeline-lane.main-conference .timeline-track {
@@ -459,9 +565,9 @@
       z-index: 1;
       left: var(--x);
       top: 50%;
-      width: clamp(96px, 10%, 150px);
-      min-height: 48px;
-      padding: 5px 8px;
+      width: clamp(108px, 10.6%, 168px);
+      min-height: 52px;
+      padding: 6px 9px;
       transform: translate(var(--tx, -50%), -50%);
       overflow: hidden;
       border: 1px solid rgba(24, 78, 58, .22);
@@ -496,7 +602,7 @@
     .timeline-group .timeline-event.south-america { border-color: #9bc5a1; background: #eaf6eb; }
     .timeline-group .timeline-event.middle-east { border-color: #d9bd77; background: #fff5dc; }
     .timeline-group .timeline-event.oceania { border-color: #8cc5c1; background: #e6f6f5; }
-    .timeline-group .timeline-event.africa { border-color: #d5a17f; background: #fbeadf; }
+    .timeline-group .timeline-event.africa { border-color: #d69588; background: #fcedea; }
 
     .timeline-group .timeline-event.region {
       border-color: #9ebed5;
@@ -526,7 +632,7 @@
         0 4px 12px rgba(24, 78, 58, .10);
     }
 
-    .timeline-event.edge { width: 150px; }
+    .timeline-event.edge { width: 164px; }
 
     .event-place {
       display: block;
@@ -566,7 +672,7 @@
     }
 
     .timeline-note {
-      margin: 10px 0 0 104px;
+      margin: 12px 0 0 124px;
       color: var(--muted);
       font-size: .75rem;
     }
@@ -822,11 +928,13 @@
       .page { width: min(100% - 16px, 1480px); }
       .hero { padding: 30px 23px; }
       .quick-nav { display: none; }
-      .timeline-viewport { padding: 0 10px 20px 0; }
-      .timeline-axis, .timeline-lane { grid-template-columns: 92px minmax(0, 1fr); }
-      .lane-name { padding: 0 8px 0 10px; }
-      .timeline-lane.main-conference .lane-name { padding-left: 10px; }
-      .timeline-group-title { padding-left: 10px; }
+      .timeline-toolbar { padding: 10px 12px; }
+      .timeline-viewport { max-height: 74vh; padding: 0 10px 20px 0; }
+      .timeline-axis, .timeline-lane { grid-template-columns: 102px minmax(0, 1fr); }
+      .lane-name { padding: 0 8px 0 10px; font-size: .74rem; }
+      .timeline-lane.main-conference .lane-name { padding-left: 10px; padding-right: 6px; }
+      .group-title-text { padding-left: 10px; }
+      .timeline-note { margin-left: 102px; }
       .table-shell { border-radius: 14px; }
       th, td { padding: 14px 12px; }
     }
@@ -852,8 +960,9 @@
       h2 { font-size: 16pt; }
       .timeline-panel { border-radius: 0; box-shadow: none; break-inside: avoid; }
       .timeline-intro { padding: 8px; }
-      .timeline-viewport { overflow: visible; padding: 0 8px 8px; }
-      .axis-spacer, .lane-name, .timeline-group-title { position: static; box-shadow: none; }
+      .timeline-toolbar { display: none; }
+      .timeline-viewport { overflow: visible; max-height: none; padding: 0 8px 8px; }
+      .timeline-axis, .axis-spacer, .lane-name, .group-title-text { position: static; box-shadow: none; }
       .timeline { min-width: 0; }
       .timeline-lane { min-height: 44px; }
       .timeline-event { min-height: 40px; padding: 2px 5px; box-shadow: none; }
@@ -925,17 +1034,31 @@
             <span><i class="past" aria-hidden="true"></i> 종료 · 12/19 기준</span>
           </span>
         </figcaption>
+        <div class="timeline-toolbar" aria-label="타임라인 보기 옵션">
+          <div class="toolbar-group">
+            <span class="toolbar-label">연도 이동</span>
+            <button type="button" class="year-jump" data-year="2026">2026</button>
+            <button type="button" class="year-jump" data-year="2027">2027</button>
+            <button type="button" class="year-jump" data-year="2028">2028</button>
+            <button type="button" class="year-jump" data-year="2029">2029</button>
+            <button type="button" class="year-jump" data-year="2030">2030</button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" id="toggle-past-2026" aria-pressed="false">2026 종료 숨기기</button>
+          </div>
+        </div>
         <div class="timeline-viewport">
           <div class="timeline">
             <div class="timeline-axis" aria-hidden="true">
               <span class="axis-spacer"></span>
               <div class="year-axis">
-                <span>2026</span><span>2027</span><span>2028</span><span>2029</span><span>2030</span>
+                <span data-year="2026">2026</span><span data-year="2027">2027</span><span data-year="2028">2028</span><span data-year="2029">2029</span><span data-year="2030">2030</span>
+                <em class="today-pill" title="기준일 2026-12-19">12/19</em>
               </div>
             </div>
 
             <div class="timeline-group robotics" aria-label="Robotics 학회 타임라인">
-              <div class="timeline-group-title">Robotics · Robot Learning · Control</div>
+              <div class="timeline-group-title"><span class="group-title-text">Robotics · Robot Learning · Control</span></div>
 
               <div class="timeline-lane main-conference">
                 <div class="lane-name">ICRA <span class="main-conference-badge">MAIN</span></div>
@@ -1113,7 +1236,7 @@
             </div>
 
             <div class="timeline-group cvml" aria-label="Computer Vision, Machine Learning, AI 학회 타임라인">
-              <div class="timeline-group-title">Computer Vision · Machine Learning · AI</div>
+              <div class="timeline-group-title"><span class="group-title-text">Computer Vision · Machine Learning · AI</span></div>
 
               <div class="timeline-lane">
                 <div class="lane-name">CVPR</div>
@@ -1338,26 +1461,69 @@
       const viewport = document.querySelector(".timeline-viewport");
       if (!timeline || !viewport) return;
 
-      const yearCount = timeline.querySelectorAll(".year-axis > span").length;
-      if (!yearCount) return;
+      const totalYears = timeline.querySelectorAll(".year-axis > span").length;
+      if (!totalYears) return;
 
       const clampEventsToYears = () => {
+        const hide2026 = timeline.classList.contains("hide-2026");
+        const visibleYears = hide2026 ? totalYears - 1 : totalYears;
         timeline.querySelectorAll(".timeline-event").forEach((event) => {
+          const rawPosition = Number.parseFloat(getComputedStyle(event).getPropertyValue("--x"));
+          if (!Number.isFinite(rawPosition)) return;
+          if (hide2026 && rawPosition < 20) return;
+
           const track = event.parentElement;
           const trackWidth = track.clientWidth;
           const eventWidth = event.offsetWidth;
-          const rawPosition = Number.parseFloat(getComputedStyle(event).getPropertyValue("--x"));
-          if (!trackWidth || !eventWidth || !Number.isFinite(rawPosition)) return;
+          if (!trackWidth || !eventWidth) return;
 
-          const yearIndex = Math.min(yearCount - 1, Math.max(0, Math.floor(rawPosition / (100 / yearCount))));
-          const yearWidth = trackWidth / yearCount;
+          const effectivePosition = hide2026 ? ((rawPosition - 20) / 80) * 100 : rawPosition;
+          const yearIndex = Math.min(visibleYears - 1, Math.max(0, Math.floor(effectivePosition / (100 / visibleYears))));
+          const yearWidth = trackWidth / visibleYears;
           const inset = 8;
           const minimum = yearIndex * yearWidth + eventWidth / 2 + inset;
           const maximum = (yearIndex + 1) * yearWidth - eventWidth / 2 - inset;
-          const desired = rawPosition / 100 * trackWidth;
+          const desired = effectivePosition / 100 * trackWidth;
           event.style.left = `${minimum <= maximum ? Math.max(minimum, Math.min(maximum, desired)) : (yearIndex + .5) * yearWidth}px`;
         });
       };
+
+      const togglePastBtn = document.getElementById("toggle-past-2026");
+      const setHide2026 = (hidden) => {
+        timeline.classList.toggle("hide-2026", hidden);
+        if (togglePastBtn) {
+          togglePastBtn.setAttribute("aria-pressed", String(hidden));
+          togglePastBtn.textContent = hidden ? "2026 다시 보기" : "2026 종료 숨기기";
+        }
+        requestAnimationFrame(clampEventsToYears);
+      };
+
+      if (togglePastBtn) {
+        togglePastBtn.addEventListener("click", () => {
+          const next = !timeline.classList.contains("hide-2026");
+          setHide2026(next);
+          viewport.scrollLeft = 0;
+        });
+      }
+
+      document.querySelectorAll(".year-jump").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const year = btn.dataset.year;
+          if (year === "2026" && timeline.classList.contains("hide-2026")) {
+            setHide2026(false);
+          }
+          requestAnimationFrame(() => {
+            const hide2026 = timeline.classList.contains("hide-2026");
+            const visibleYears = hide2026 ? totalYears - 1 : totalYears;
+            const startYear = hide2026 ? 2027 : 2026;
+            const idx = Math.max(0, Number(year) - startYear);
+            const track = timeline.querySelector(".timeline-track");
+            if (!track) return;
+            const yearWidth = track.clientWidth / visibleYears;
+            viewport.scrollTo({ left: Math.round(idx * yearWidth), behavior: "smooth" });
+          });
+        });
+      });
 
       requestAnimationFrame(clampEventsToYears);
       window.addEventListener("resize", clampEventsToYears, { passive: true });
