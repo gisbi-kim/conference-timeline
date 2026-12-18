@@ -11,7 +11,7 @@
 
 ## 공개 페이지
 
-https://gisbi-kim.github.io/conference-timeline-2026-2029/
+https://gisbi-kim.github.io/conference-timeline/
 
 
 ## 2026-09-09 확인 및 갱신
