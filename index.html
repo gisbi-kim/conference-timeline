@@ -283,7 +283,7 @@
 
     .timeline-viewport {
       overflow-x: auto;
-      padding: 0 18px 20px;
+      padding: 0 18px 20px 0;
       cursor: grab;
     }
 
@@ -303,7 +303,7 @@
     .timeline-axis,
     .timeline-lane {
       display: grid;
-      grid-template-columns: 86px minmax(0, 1fr);
+      grid-template-columns: 104px minmax(0, 1fr);
     }
 
     .timeline-axis {
@@ -315,7 +315,12 @@
     }
 
     .axis-spacer {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      background: var(--surface);
       border-right: 2px solid var(--year-line);
+      box-shadow: 6px 0 10px -8px rgba(24, 78, 58, .22);
     }
 
     .year-axis {
@@ -341,10 +346,16 @@
     }
 
     .timeline-group-title {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: max-content;
       display: flex;
       align-items: center;
       gap: 9px;
       margin: 10px 0 5px;
+      padding: 2px 14px 2px 16px;
+      background: var(--surface);
       color: var(--ink);
       font-size: .77rem;
       font-weight: 800;
@@ -352,37 +363,36 @@
       text-transform: uppercase;
     }
 
-    .timeline-group-title::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: var(--line);
-    }
-
     .timeline-lane { min-height: 58px; }
 
     .timeline-lane.main-conference {
       min-height: 62px;
       margin: 3px 0;
-      overflow: hidden;
+      overflow: clip;
       background: linear-gradient(90deg, #eaf7ef, #f8fcf9);
       border: 1px solid #b7d8c3;
-      border-radius: 8px;
+      border-left: 0;
+      border-radius: 0 8px 8px 0;
     }
 
     .lane-name {
+      position: sticky;
+      left: 0;
+      z-index: 4;
       display: flex;
       align-items: center;
-      padding-right: 12px;
+      padding: 0 10px 0 16px;
+      background: var(--surface);
       border-right: 2px solid var(--year-line);
+      box-shadow: 6px 0 10px -8px rgba(24, 78, 58, .22);
       color: var(--green);
       font-size: .79rem;
       font-weight: 820;
     }
 
     .timeline-lane.main-conference .lane-name {
-      gap: 7px;
-      padding-left: 10px;
+      gap: 6px;
+      padding-left: 16px;
       padding-right: 8px;
       color: #0d6846;
       background: #ddf2e5;
@@ -556,7 +566,7 @@
     }
 
     .timeline-note {
-      margin: 10px 0 0 86px;
+      margin: 10px 0 0 104px;
       color: var(--muted);
       font-size: .75rem;
     }
@@ -812,7 +822,11 @@
       .page { width: min(100% - 16px, 1480px); }
       .hero { padding: 30px 23px; }
       .quick-nav { display: none; }
-      .timeline-viewport { padding-inline: 10px; }
+      .timeline-viewport { padding: 0 10px 20px 0; }
+      .timeline-axis, .timeline-lane { grid-template-columns: 92px minmax(0, 1fr); }
+      .lane-name { padding: 0 8px 0 10px; }
+      .timeline-lane.main-conference .lane-name { padding-left: 10px; }
+      .timeline-group-title { padding-left: 10px; }
       .table-shell { border-radius: 14px; }
       th, td { padding: 14px 12px; }
     }
@@ -839,6 +853,7 @@
       .timeline-panel { border-radius: 0; box-shadow: none; break-inside: avoid; }
       .timeline-intro { padding: 8px; }
       .timeline-viewport { overflow: visible; padding: 0 8px 8px; }
+      .axis-spacer, .lane-name, .timeline-group-title { position: static; box-shadow: none; }
       .timeline { min-width: 0; }
       .timeline-lane { min-height: 44px; }
       .timeline-event { min-height: 40px; padding: 2px 5px; box-shadow: none; }
