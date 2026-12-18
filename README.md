@@ -2,7 +2,7 @@
 
 로보틱스와 CV·ML·AI 분야의 주요 학회 개최 일정과 지역을 한눈에 비교하는 정적 타임라인입니다.
 
-- 최근 부분 갱신: 2026년 11월 19일 (전체 일정의 일괄 재검증을 의미하지 않음)
+- 최근 부분 갱신: 2026년 12월 19일 (전체 일정의 일괄 재검증을 의미하지 않음)
 - 지역별 색상 구분
 - 종료된 일정 회색 표시
 - 미공개 일정은 예년 개최 시기를 기준으로 TBA 배치
@@ -67,3 +67,14 @@ ICLR 2027은 공식 본문이 여전히 California 및 venue 미공개로 안내
 - IEEE CASE는 [2026 선양 8/17–21](https://www.ieee-ras.org/event/2026-ieee-22nd-international-conference-on-automation-science-and-engineering-case-69030/), [2027 린츠 8/23–27](https://www.ieee-ras.org/event/2027-ieee-23rd-international-conference-on-automation-science-and-engineering-case-71151/), [2028 시카고 8/13–17](https://www.ieee-ras.org/event/2028-ieee-24th-international-conference-on-automation-science-and-engineering-case-71117/)을 추가했습니다. 2028년 날짜는 IEEE RAS 개별 행사 페이지 기준입니다. [IEEE RAS 개최지 목록](https://www.ieee-ras.org/conferences-workshops/fully-sponsored/case/past-and-future-venues/)의 8/16–20과 달라 별표 및 출처를 표시합니다.
 - 페이지 하단에 RSS·ICML·IROS 2027의 투고 마감과 ICCV·OCEANS 2029의 개최지 확인 결과를 기록했습니다.
 - 총 29개 학회, 30개 행, 140개 일정 카드입니다.
+
+## 2026-12-19 공식 발표 반영 및 2026년 종료 정리
+
+- [IROS 2030 · IEEE RAS](https://www.ieee-ras.org/event/2030-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-74938/) 및 [Royal Dutch Jaarbeurs 발표](https://www.jaarbeurs.nl/artikelen/royal-dutch-jaarbeurs-haalt-grootste-internationale-wetenschappelijke-congres-ooit-naar-utrecht): Utrecht, Netherlands, 2030-09-23–27, Royal Jaarbeurs Utrecht (Halls 7–10) 반영.
+- [iSpaRo 2027](https://www.isparo2027.space/): Cambridge, USA, 2027-12-06–09, MIT Samberg Conference Center 반영.
+- [HRI 2028 · ACM SIGCHI](https://sigchi.org/events/hri-2028/): Sapporo, Japan, 2028-03-13–17, Grand Mercure Sapporo Odori Park 반영.
+- [UR 2027 · 한국로봇학회](https://kros.org/conference/conference01_1.asp?AC=1): Genoa, Italy, 2027-07-07–10, Magazzini del Cotone(Porto Antico) 반영.
+- 공식 사이트 및 행사장 보완: [ICRA 2028](https://www.ieee-ras.org/event/2028-ieee-international-conference-on-robotics-and-automation-icra-74101/)(Riocentro), [HRI 2027](https://humanrobotinteraction.org/2027/venue/)(Santa Clara Marriott), [IEEE CASE 2027](https://2027.ieeecase.org/)(Design Center Linz), [IV 2027](https://ieee-iv.org/2027/attend/venue/)(Crown Perth), [ITSC 2027](https://ieee-itsc.org/2027/), [OCEANS 2027 Anchorage](https://anchorage27.oceansconference.org/2027-about/)(Dena’ina Civic and Convention Center), [ISMAR 2027](https://www.ieeeismar.net/2027/), [AAAI 2027](https://aaai.org/conference/aaai/aaai-27/accommodation/)(Palais des congrès de Montréal).
+- [CVPR 2027](https://cvpr.thecvf.com/Conferences/2027/Dates): 공식 홈페이지 및 일정 페이지 기준 6/20–24(워크숍·튜토리얼 6/20–21, 본행사 6/22–24)로 수정.
+- 2026-12-19 기준 BMVC 2026, SIGGRAPH Asia 2026, NeurIPS 2026, Humanoids 2026을 종료 표시로 갱신해 2026년 전 일정을 종료 상태로 통일했습니다.
+- ICLR 2027 세부 행사장, ICCV 2029(CVF 공식 목록 TBD), Humanoids 2027·2028 도시, CoRL 2027, NeurIPS 2027·2028 도시, BMVC 2027, ECCV 2028, OCEANS 2029 등은 공식 확정 미확인으로 기존 표기를 유지합니다.
