@@ -49,15 +49,20 @@
     .page {
       width: min(1480px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 56px 0 80px;
+      padding: 18px 0 48px;
     }
 
     .hero {
       position: relative;
       overflow: hidden;
-      padding: clamp(30px, 5vw, 64px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding: 18px 24px;
       border: 1px solid rgba(24, 78, 58, .15);
-      border-radius: 30px;
+      border-radius: 18px;
       background: linear-gradient(135deg, #123c2d 0%, #1f6048 68%, #2c745a 100%);
       color: white;
       box-shadow: var(--shadow);
@@ -66,30 +71,35 @@
     .hero::after {
       content: "26 — 30";
       position: absolute;
-      right: -12px;
-      bottom: -58px;
+      right: 12px;
+      bottom: -24px;
       color: rgba(255, 255, 255, .07);
-      font-size: clamp(8rem, 18vw, 17rem);
+      font-size: clamp(4.5rem, 8vw, 7.5rem);
       font-weight: 800;
-      letter-spacing: -.09em;
+      letter-spacing: -.08em;
       line-height: 1;
       white-space: nowrap;
       pointer-events: none;
     }
 
+    .hero-main {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
     .hero-link {
-      position: absolute;
+      position: relative;
       z-index: 2;
-      top: clamp(24px, 4vw, 48px);
-      right: clamp(24px, 4vw, 48px);
+      flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
-      padding: 10px 15px;
-      border: 1px solid rgba(255, 255, 255, .5);
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, .45);
       border-radius: 999px;
       background: rgba(255, 255, 255, .14);
       color: white;
-      font-size: .9rem;
+      font-size: .82rem;
       font-weight: 750;
       text-decoration: none;
       backdrop-filter: blur(8px);
@@ -104,23 +114,22 @@
     .eyebrow {
       position: relative;
       z-index: 1;
-      margin: 0 0 14px;
+      margin: 0 0 4px;
       color: #cde4d8;
-      font-size: .82rem;
+      font-size: .7rem;
       font-weight: 750;
-      letter-spacing: .15em;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
 
     h1 {
       position: relative;
       z-index: 1;
-      max-width: 900px;
       margin: 0;
-      font-size: clamp(2.1rem, 5vw, 4.8rem);
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
       font-weight: 780;
-      letter-spacing: -.055em;
-      line-height: 1.08;
+      letter-spacing: -.035em;
+      line-height: 1.2;
     }
 
     .hero-meta {
@@ -128,79 +137,52 @@
       z-index: 1;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 28px;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .hero-meta span {
-      padding: 8px 13px;
+      padding: 3px 9px;
       border: 1px solid rgba(255,255,255,.18);
       border-radius: 999px;
       background: rgba(255,255,255,.08);
       color: #eef8f2;
-      font-size: .9rem;
+      font-size: .76rem;
+      line-height: 1.35;
       backdrop-filter: blur(6px);
-    }
-
-    .quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 24px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .quick-nav a {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 13px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255,255,255,.78);
-      color: var(--ink);
-      font-size: .9rem;
-      font-weight: 650;
-      text-decoration: none;
-    }
-
-    .quick-nav a:hover {
-      border-color: #a8bbaf;
-      background: white;
     }
 
     .legend {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin: 28px 0;
+      gap: 8px;
+      margin: 10px 0 12px;
     }
 
     .legend-item {
       display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      min-height: 86px;
-      padding: 18px;
+      gap: 9px;
+      align-items: center;
+      padding: 8px 12px;
       border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255,255,255,.72);
+      border-radius: 12px;
+      background: rgba(255,255,255,.78);
     }
 
     .legend-key {
       flex: 0 0 auto;
-      min-width: 48px;
-      padding: 3px 8px;
-      border-radius: 7px;
+      min-width: 40px;
+      padding: 2px 6px;
+      border-radius: 6px;
       background: var(--green-soft);
       color: var(--green);
+      font-size: .76rem;
       font-weight: 800;
       text-align: center;
     }
 
-    .legend-item strong { display: block; font-size: .94rem; }
-    .legend-item p { margin: 2px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+    .legend-item strong { display: inline; font-size: .8rem; margin-right: 5px; }
+    .legend-item p { display: inline; margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.35; }
 
     section { scroll-margin-top: 24px; }
 
@@ -239,14 +221,14 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 18px 20px 15px;
+      gap: 8px;
+      padding: 10px 16px 8px;
       border-bottom: 1px solid var(--line);
       background: #f8faf8;
     }
 
     .timeline-intro strong {
-      font-size: .98rem;
+      font-size: .92rem;
       letter-spacing: -.01em;
     }
 
@@ -292,8 +274,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 16px;
-      padding: 10px 20px;
+      gap: 8px 14px;
+      padding: 6px 16px;
       border-bottom: 1px solid var(--line);
       background: #fcfdfc;
     }
@@ -302,29 +284,29 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .toolbar-label {
       margin-right: 4px;
       color: var(--muted);
-      font-size: .76rem;
+      font-size: .74rem;
       font-weight: 750;
       letter-spacing: .03em;
     }
 
     .timeline-toolbar button {
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: .78rem;
+      font-size: .75rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .timeline-viewport {
       overflow: auto;
-      max-height: min(78vh, 940px);
-      padding: 0 18px 20px 0;
+      max-height: calc(100vh - 84px);
+      padding: 0 18px 14px 0;
       cursor: grab;
     }
 
@@ -362,7 +344,7 @@
       position: sticky;
       top: 0;
       z-index: 5;
-      min-height: 48px;
+      min-height: 36px;
       background: var(--surface);
       border-bottom: 2px solid var(--year-line);
       box-shadow: 0 4px 12px -8px rgba(24, 78, 58, .18);
@@ -416,16 +398,16 @@
     .year-axis span:last-child { border-right: 0; }
 
     .timeline-group + .timeline-group {
-      padding-top: 22px;
+      padding-top: 10px;
     }
 
     .timeline-group-title {
       display: block;
-      margin: 0 0 6px;
-      padding: 14px 0 6px;
+      margin: 0 0 2px;
+      padding: 8px 0 4px;
       border-bottom: 1px solid var(--line);
       color: var(--ink);
-      font-size: .77rem;
+      font-size: .72rem;
       font-weight: 800;
       letter-spacing: .09em;
       text-transform: uppercase;
@@ -441,7 +423,7 @@
     }
 
     .timeline-lane {
-      min-height: 78px;
+      min-height: 54px;
       border-bottom: 1px solid #edf1ee;
     }
 
@@ -450,8 +432,8 @@
     }
 
     .timeline-lane.main-conference {
-      min-height: 82px;
-      margin: 4px 0;
+      min-height: 58px;
+      margin: 2px 0;
       overflow: clip;
       background: linear-gradient(90deg, #eaf7ef, #f8fcf9);
       border: 1px solid #b7d8c3;
@@ -565,9 +547,9 @@
       z-index: 1;
       left: var(--x);
       top: 50%;
-      width: clamp(108px, 10.6%, 168px);
-      min-height: 52px;
-      padding: 6px 9px;
+      width: clamp(114px, 11%, 180px);
+      min-height: 36px;
+      padding: 4px 8px;
       transform: translate(var(--tx, -50%), -50%);
       overflow: hidden;
       border: 1px solid rgba(24, 78, 58, .22);
@@ -632,7 +614,11 @@
         0 4px 12px rgba(24, 78, 58, .10);
     }
 
-    .timeline-event.edge { width: 164px; }
+    .timeline.hide-2026 .timeline-event {
+      width: clamp(134px, 14.5%, 186px);
+    }
+
+    .timeline-event.edge { width: 176px; }
 
     .event-place {
       display: block;
@@ -643,13 +629,14 @@
       text-overflow: ellipsis;
     }
 
-    .event-place > span { display: block; }
+    .event-place > span { display: inline; }
+    .event-place > span + span { margin-left: 3px; font-weight: 600; opacity: .78; }
 
     .event-date {
       display: block;
-      margin-top: 2px;
+      margin-top: 1px;
       color: var(--muted);
-      font-size: .65rem;
+      font-size: .64rem;
       font-weight: 650;
       line-height: 1.15;
     }
@@ -915,21 +902,18 @@
     }
 
     @media (max-width: 900px) {
-      .page { width: min(100% - 24px, 1480px); padding-top: 20px; }
-      .hero { border-radius: 22px; }
-      .hero-link { position: relative; top: auto; right: auto; margin-bottom: 22px; }
+      .page { width: min(100% - 24px, 1480px); padding-top: 14px; }
+      .hero { border-radius: 16px; padding: 16px 18px; }
       .legend, .cards, .confirmed { grid-template-columns: 1fr; }
-      .legend-item { min-height: 0; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
       footer { flex-direction: column; }
     }
 
     @media (max-width: 560px) {
       .page { width: min(100% - 16px, 1480px); }
-      .hero { padding: 30px 23px; }
-      .quick-nav { display: none; }
-      .timeline-toolbar { padding: 10px 12px; }
-      .timeline-viewport { max-height: 74vh; padding: 0 10px 20px 0; }
+      .hero { padding: 14px 16px; }
+      .timeline-toolbar { padding: 6px 10px; }
+      .timeline-viewport { max-height: 78vh; padding: 0 10px 14px 0; }
       .timeline-axis, .timeline-lane { grid-template-columns: 102px minmax(0, 1fr); }
       .lane-name { padding: 0 8px 0 10px; font-size: .74rem; }
       .timeline-lane.main-conference .lane-name { padding-left: 10px; padding-right: 6px; }
@@ -983,41 +967,35 @@
 <body>
   <main class="page">
     <header class="hero">
-      <a class="hero-link" href="https://gisbi-kim.github.io/conference-explorers/" target="_blank" rel="noopener noreferrer">2026 Conference Explorers ↗</a>
-      <p class="eyebrow">Conference Location Index</p>
-      <h1>2026–2030<br>주요 학회 개최지 통합표</h1>
-      <div class="hero-meta" aria-label="문서 정보">
-        <span>업데이트 · 2026년 12월 19일</span>
-        <span>Robotics · Vision · ML · AI</span>
-        <span>29개 주요 학회</span>
+      <div class="hero-main">
+        <p class="eyebrow">Conference Location Index</p>
+        <h1>2026–2030 주요 학회 개최지 통합표</h1>
+        <div class="hero-meta" aria-label="문서 정보">
+          <span>업데이트 · 2026년 12월 19일</span>
+          <span>Robotics · Vision · ML · AI</span>
+          <span>29개 주요 학회</span>
+        </div>
       </div>
+      <a class="hero-link" href="https://gisbi-kim.github.io/conference-explorers/" target="_blank" rel="noopener noreferrer">2026 Conference Explorers ↗</a>
     </header>
-
-    <nav aria-label="페이지 바로가기">
-      <ul class="quick-nav">
-        <li><a href="#schedule">전체 일정</a></li>
-      </ul>
-    </nav>
 
     <aside class="legend" aria-label="표기 안내">
       <div class="legend-item">
         <span class="legend-key">TBA</span>
-        <div><strong>도시 미공개</strong><p>개최 도시가 아직 공개되지 않았으며 링크는 비활성 상태</p></div>
+        <div><strong>도시 미공개</strong><p>개최 도시 미공개 · 링크 비활성</p></div>
       </div>
       <div class="legend-item">
         <span class="legend-key">권역</span>
-        <div><strong>권역만 공개</strong><p>구체적인 도시 없이 대륙·지역만 공개된 상태</p></div>
+        <div><strong>권역만 공개</strong><p>도시 없이 대륙·지역만 공개</p></div>
       </div>
       <div class="legend-item">
         <span class="legend-key">—</span>
-        <div><strong>해당 연도 미개최</strong><p>격년제·3년 주기 학회로 해당 연도에는 개최되지 않음</p></div>
+        <div><strong>미개최</strong><p>격년·3년 주기 학회 해당 연도 미개최</p></div>
       </div>
     </aside>
 
     <section id="schedule" aria-labelledby="schedule-title">
-      <div class="section-heading">
-        <h2 id="schedule-title">전체 일정</h2>
-      </div>
+      <h2 id="schedule-title" class="sr-only">전체 일정</h2>
 
       <figure class="timeline-panel" aria-labelledby="timeline-title">
         <figcaption class="timeline-intro">
