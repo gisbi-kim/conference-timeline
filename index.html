@@ -338,7 +338,7 @@
     .timeline {
       --collapsed-col: 0px;
       --track-y: 29px;
-      min-width: 2520px;
+      min-width: 2820px;
     }
 
     .timeline.hide-deadlines {
@@ -348,7 +348,7 @@
     .timeline.past-collapsed {
       --timeline-years: 5;
       --collapsed-col: 48px;
-      min-width: 1572px;
+      min-width: 1872px;
     }
 
     .timeline.past-collapsed .year-axis > span.is-collapsed-year,
@@ -767,10 +767,12 @@
     }
 
     .deadline-span.estimated {
+      top: calc(var(--track-y) - 1.75px);
+      height: 3.5px;
       background: repeating-linear-gradient(
         90deg,
-        rgba(191, 120, 29, .62) 0 5px,
-        rgba(191, 120, 29, .10) 5px 9px
+        rgba(184, 109, 20, .78) 0 6px,
+        rgba(184, 109, 20, .12) 6px 10px
       );
     }
 
@@ -791,8 +793,8 @@
       z-index: 2;
       top: var(--track-y);
       left: 0;
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 1.5px;
       transform: translate(-50%, -50%) rotate(45deg);
       transition: transform .15s ease;
@@ -836,7 +838,7 @@
     }
 
     .deadline-marker.confirmed .deadline-stem {
-      border-left: 1.5px solid rgba(200, 75, 23, .65);
+      border-left: 2px solid rgba(200, 75, 23, .8);
     }
 
     .deadline-marker.confirmed .deadline-pill {
@@ -852,7 +854,7 @@
     }
 
     .deadline-marker.estimated .deadline-stem {
-      border-left: 1.5px dashed rgba(191, 120, 29, .62);
+      border-left: 2px dashed rgba(184, 109, 20, .82);
     }
 
     .deadline-marker.estimated .deadline-pill {
@@ -904,9 +906,9 @@
       z-index: 3;
       left: var(--x);
       top: var(--track-y);
-      width: clamp(114px, 11%, 180px);
+      width: clamp(92px, 6.8%, 126px);
       min-height: 36px;
-      padding: 4px 8px;
+      padding: 3px 6px;
       transform: translate(var(--tx, -50%), -50%);
       overflow: hidden;
       border: 1px solid rgba(24, 78, 58, .22);
@@ -972,15 +974,15 @@
     }
 
     .timeline.past-collapsed .timeline-event {
-      width: clamp(124px, 12%, 180px);
+      width: clamp(98px, 7.6%, 128px);
     }
 
-    .timeline-event.edge { width: 176px; }
+    .timeline-event.edge { width: clamp(98px, 7.6%, 128px); }
 
     .event-place {
       display: block;
       overflow: hidden;
-      font-size: .72rem;
+      font-size: .68rem;
       font-weight: 780;
       line-height: 1.2;
       text-overflow: ellipsis;
@@ -993,7 +995,7 @@
       display: block;
       margin-top: 1px;
       color: var(--muted);
-      font-size: .64rem;
+      font-size: .6rem;
       font-weight: 650;
       line-height: 1.15;
     }
@@ -1700,7 +1702,7 @@
                 <div class="lane-name">ICLR</div>
                 <div class="timeline-track">
                   <a href="https://iclr.cc/Conferences/2026" target="_blank" rel="noopener noreferrer" draggable="false" class="timeline-event south-america past" style="--x:5.33%;--w:19%" aria-label="ICLR 2026 Rio de Janeiro, Brazil, 4월 23일부터 27일, 기준일 이전 종료, Riocentro" title="Venue: Riocentro"><span class="event-place"><span>Rio de Janeiro</span><span>(Brazil)</span></span><span class="event-date">4/23–27</span><span class="event-venue">Riocentro</span></a>
-                  <a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener noreferrer" draggable="false" class="timeline-event north-america" style="--x:25%;--w:19%" aria-label="ICLR 2027 San Francisco, California, USA, 4월 26일부터 30일, OpenReview 기준; 세부 베뉴 미공개" title="OpenReview: San Francisco; 학회 홈페이지는 California로 표기, 세부 베뉴 미공개"><span class="event-place"><span>San Francisco</span><span>(USA)</span></span><span class="event-date">4/26–30</span></a>
+                  <a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener noreferrer" draggable="false" class="timeline-event north-america" style="--x:22%;--w:19%" aria-label="ICLR 2027 San Francisco, California, USA, 4월 26일부터 30일, OpenReview 기준; 세부 베뉴 미공개" title="OpenReview: San Francisco; 학회 홈페이지는 California로 표기, 세부 베뉴 미공개"><span class="event-place"><span>San Francisco</span><span>(USA)</span></span><span class="event-date">4/26–30</span></a>
                   <div class="timeline-event unknown" style="--x:38.67%" aria-label="ICLR 2028, 예년 기준 4월에서 5월경 추정, 개최 도시와 날짜 미공개"><span class="event-place">TBA</span><span class="event-date">예년 기준 · 4–5월경</span></div>
                   <div class="timeline-event unknown" style="--x:55.33%" aria-label="ICLR 2029, 예년 기준 4월에서 5월경 추정, 개최 도시와 날짜 미공개"><span class="event-place">TBA</span><span class="event-date">예년 기준 · 4–5월경</span></div>
                   <div class="timeline-event unknown" style="--x:72%" aria-label="ICLR 2030, 개최 도시와 날짜 미확인; 월 위치는 예년 기준 4–5월경 추정"><span class="event-place">TBA</span><span class="event-date">예년 기준 · 4–5월경</span></div>
@@ -1724,8 +1726,8 @@
                 <div class="lane-name">NeurIPS</div>
                 <div class="timeline-track">
                   <a href="https://neurips.cc/Conferences/2026" target="_blank" rel="noopener noreferrer" draggable="false" class="timeline-event oceania past" style="--x:16%;--w:17%" aria-label="NeurIPS 2026 종료, Sydney, Australia, 12월 6일부터 12일"><span class="event-place"><span>Sydney</span><span>(Australia)</span></span><span class="event-date">12/6–12</span></a>
-                  <a href="https://neurips.cc/Conferences/FutureMeetings" target="_blank" rel="noopener noreferrer" draggable="false" class="timeline-event europe" style="--x:25%;--w:18%" aria-label="NeurIPS 2027 Europe, 도시와 날짜 미공개"><span class="event-place">Europe</span><span class="event-date">도시 · 날짜 미공개</span></a>
-                  <a href="https://neurips.cc/Conferences/FutureMeetings" target="_blank" rel="noopener noreferrer" draggable="false" class="timeline-event north-america" style="--x:41.67%;--w:19%" aria-label="NeurIPS 2028 Western United States, 도시와 날짜 미공개"><span class="event-place">Western US</span><span class="event-date">도시 · 날짜 미공개</span></a>
+                  <a href="https://neurips.cc/Conferences/FutureMeetings" target="_blank" rel="noopener noreferrer" draggable="false" class="timeline-event europe" style="--x:32.67%;--w:18%" aria-label="NeurIPS 2027 Europe, 도시와 날짜 미공개; 월 위치는 예년 기준 12월경 추정"><span class="event-place">Europe</span><span class="event-date">도시 · 날짜 미공개</span></a>
+                  <a href="https://neurips.cc/Conferences/FutureMeetings" target="_blank" rel="noopener noreferrer" draggable="false" class="timeline-event north-america" style="--x:49.33%;--w:19%" aria-label="NeurIPS 2028 Western United States, 도시와 날짜 미공개; 월 위치는 예년 기준 12월경 추정"><span class="event-place">Western US</span><span class="event-date">도시 · 날짜 미공개</span></a>
                   <div class="timeline-event unknown edge" style="--x:66%" aria-label="NeurIPS 2029, 예년 기준 12월경 추정, 개최 도시와 날짜 미공개"><span class="event-place">TBA</span><span class="event-date">예년 기준 · 12월경</span></div>
                   <div class="timeline-event unknown" style="--x:82.67%" aria-label="NeurIPS 2030, 개최 도시와 날짜 미확인; 월 위치는 예년 기준 12월경 추정"><span class="event-place">TBA</span><span class="event-date">예년 기준 · 12월경</span></div>
                   <div class="timeline-event unknown" style="--x:99.33%" aria-label="NeurIPS 2031, 개최 도시와 날짜 미확인; 월 위치는 예년 기준 12월경 추정"><span class="event-place">TBA</span><span class="event-date">예년 기준 · 12월경</span></div>
@@ -2441,7 +2443,7 @@
         timeline.classList.toggle("past-collapsed", pastCollapsed);
         timeline.style.setProperty("--timeline-years", String(visibleYears));
         if (pastCollapsed) {
-          const minWidth = Math.max(760, 124 + 48 + visibleYears * 280);
+          const minWidth = Math.max(760, 124 + 48 + visibleYears * 340);
           timeline.style.minWidth = `${minWidth}px`;
         } else {
           timeline.style.minWidth = "";
