@@ -320,24 +320,183 @@
     }
 
     .timeline {
+      --collapsed-col: 0px;
       min-width: 2100px;
     }
 
-    .timeline.hide-2026 {
+    .timeline.past-collapsed {
       --timeline-years: 4;
-      min-width: 1240px;
+      --collapsed-col: 48px;
+      min-width: 1288px;
     }
 
-    .timeline.hide-2026 .year-axis > span:first-child,
-    .timeline.hide-2026 .today-pill,
-    .timeline.hide-2026 .timeline-event.past {
+    .timeline.past-collapsed .year-axis > span.is-collapsed-year,
+    .timeline.past-collapsed .today-pill,
+    .timeline.past-collapsed .timeline-event.is-collapsed-event,
+    .timeline.past-collapsed .timeline-event.past {
       display: none;
+    }
+
+    .timeline.past-collapsed .timeline-event.is-visible-event {
+      display: block;
     }
 
     .timeline-axis,
     .timeline-lane {
       display: grid;
       grid-template-columns: 124px minmax(0, 1fr);
+    }
+
+    .timeline.past-collapsed .timeline-axis,
+    .timeline.past-collapsed .timeline-lane {
+      grid-template-columns: 124px var(--collapsed-col, 48px) minmax(0, 1fr);
+    }
+
+    .collapsed-axis-toggle {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      width: 100%;
+      padding: 2px 3px;
+      border: 0;
+      border-right: 2px solid var(--year-line);
+      border-radius: 0;
+      background: #eef3f0;
+      color: #46584f;
+      font-size: .64rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    .collapsed-axis-toggle:hover {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .collapsed-axis-toggle:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: -2px;
+    }
+
+    .collapsed-axis-toggle .collapsed-chevron {
+      font-size: .68rem;
+      line-height: 1;
+      opacity: .85;
+    }
+
+    .collapsed-track-stub {
+      display: none;
+      position: relative;
+      border-right: 2px solid var(--year-line);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #f5f7f6 0 4px,
+          #eef2ef 4px 8px
+        );
+      cursor: pointer;
+      transition: background-color .15s ease;
+    }
+
+    .collapsed-track-stub::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: calc(50% - 1px);
+      border-top: 2px dotted #b7c2bc;
+    }
+
+    .timeline-lane.main-conference .collapsed-track-stub {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #ebf6ef 0 4px,
+          #e3f1e8 4px 8px
+        );
+      border-right-color: #9ec5ad;
+    }
+
+    .timeline-lane.main-conference .collapsed-track-stub::after {
+      border-top-color: #7eb093;
+    }
+
+    .timeline-lane:hover .collapsed-track-stub {
+      filter: brightness(.97);
+    }
+
+    .timeline.past-collapsed .collapsed-axis-toggle {
+      display: flex;
+    }
+
+    .timeline.past-collapsed .collapsed-track-stub {
+      display: block;
+    }
+
+    .year-axis span.is-past-year {
+      gap: 5px;
+      color: #5b6961;
+      background: #f5f7f6;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    .year-axis span.is-past-year:hover {
+      background: #e9efeb;
+      color: var(--green);
+    }
+
+    .year-fold-chip {
+      padding: 1px 6px;
+      border: 1px solid #c5d0c9;
+      border-radius: 999px;
+      background: #fff;
+      color: #4f6057;
+      font-size: .62rem;
+      font-weight: 750;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+
+    .year-axis span.is-past-year:hover .year-fold-chip {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .timeline-toolbar button.year-jump.is-collapsed {
+      border-style: dashed;
+      border-color: #bcc7c0;
+      background: #f4f6f5;
+      color: var(--muted);
+    }
+
+    .timeline-toolbar button.year-jump.is-collapsed:hover {
+      border-style: solid;
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .timeline-toolbar button.past-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .timeline-toolbar button.past-toggle[aria-expanded="false"] {
+      border-color: #b7c8be;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .timeline-toolbar button.past-toggle[aria-expanded="false"]:hover {
+      border-color: var(--green);
+      background: #dcebe3;
     }
 
     .timeline-axis {
@@ -506,7 +665,7 @@
         repeating-linear-gradient(to right, transparent 0 calc(100% / var(--timeline-years) - 2px), var(--year-line) calc(100% / var(--timeline-years) - 2px) calc(100% / var(--timeline-years)));
     }
 
-    .timeline.hide-2026 .timeline-track {
+    .timeline.past-collapsed .timeline-track {
       background-image:
         repeating-linear-gradient(to right, transparent 0 calc(100% / var(--timeline-years) - 2px), var(--year-line) calc(100% / var(--timeline-years) - 2px) calc(100% / var(--timeline-years)));
     }
@@ -614,7 +773,7 @@
         0 4px 12px rgba(24, 78, 58, .10);
     }
 
-    .timeline.hide-2026 .timeline-event {
+    .timeline.past-collapsed .timeline-event {
       width: clamp(134px, 14.5%, 186px);
     }
 
@@ -914,7 +1073,10 @@
       .hero { padding: 14px 16px; }
       .timeline-toolbar { padding: 6px 10px; }
       .timeline-viewport { max-height: 78vh; padding: 0 10px 14px 0; }
+      .timeline.past-collapsed { --collapsed-col: 40px; }
       .timeline-axis, .timeline-lane { grid-template-columns: 102px minmax(0, 1fr); }
+      .timeline.past-collapsed .timeline-axis,
+      .timeline.past-collapsed .timeline-lane { grid-template-columns: 102px var(--collapsed-col, 40px) minmax(0, 1fr); }
       .lane-name { padding: 0 8px 0 10px; font-size: .74rem; }
       .timeline-lane.main-conference .lane-name { padding-left: 10px; padding-right: 6px; }
       .group-title-text { padding-left: 10px; }
@@ -945,6 +1107,10 @@
       .timeline-panel { border-radius: 0; box-shadow: none; break-inside: avoid; }
       .timeline-intro { padding: 8px; }
       .timeline-toolbar { display: none; }
+      .timeline.past-collapsed { --collapsed-col: 0px; }
+      .timeline.past-collapsed .timeline-axis,
+      .timeline.past-collapsed .timeline-lane { grid-template-columns: 124px minmax(0, 1fr); }
+      .collapsed-axis-toggle, .collapsed-track-stub, .year-fold-chip { display: none !important; }
       .timeline-viewport { overflow: visible; max-height: none; padding: 0 8px 8px; }
       .timeline-axis, .axis-spacer, .lane-name, .group-title-text { position: static; box-shadow: none; }
       .timeline { min-width: 0; }
@@ -1015,22 +1181,26 @@
         <div class="timeline-toolbar" aria-label="타임라인 보기 옵션">
           <div class="toolbar-group">
             <span class="toolbar-label">연도 이동</span>
-            <button type="button" class="year-jump" data-year="2026">2026</button>
+            <button type="button" class="year-jump is-collapsed" data-year="2026" title="클릭하면 2026년을 펼치고 이동">2026</button>
             <button type="button" class="year-jump" data-year="2027">2027</button>
             <button type="button" class="year-jump" data-year="2028">2028</button>
             <button type="button" class="year-jump" data-year="2029">2029</button>
             <button type="button" class="year-jump" data-year="2030">2030</button>
           </div>
           <div class="toolbar-group">
-            <button type="button" id="toggle-past-2026" aria-pressed="false">2026 종료 숨기기</button>
+            <button type="button" id="toggle-past-years" class="past-toggle" aria-expanded="false">▸ 지난 해 펼치기 (2026)</button>
           </div>
         </div>
         <div class="timeline-viewport">
-          <div class="timeline">
-            <div class="timeline-axis" aria-hidden="true">
-              <span class="axis-spacer"></span>
+          <div class="timeline past-collapsed">
+            <div class="timeline-axis">
+              <span class="axis-spacer" aria-hidden="true"></span>
+              <button type="button" id="collapsed-axis-toggle" class="collapsed-axis-toggle" aria-expanded="false" aria-label="접힌 지나간 해 펼치기 (2026)" title="클릭하여 지나간 해(2026) 펼치기">
+                <span class="collapsed-chevron" aria-hidden="true">▸</span>
+                <span class="collapsed-years-label">2026</span>
+              </button>
               <div class="year-axis">
-                <span data-year="2026">2026</span><span data-year="2027">2027</span><span data-year="2028">2028</span><span data-year="2029">2029</span><span data-year="2030">2030</span>
+                <span data-year="2026" class="is-collapsed-year">2026</span><span data-year="2027">2027</span><span data-year="2028">2028</span><span data-year="2029">2029</span><span data-year="2030">2030</span>
                 <em class="today-pill" title="기준일 2026-12-19">12/19</em>
               </div>
             </div>
@@ -1439,23 +1609,112 @@
       const viewport = document.querySelector(".timeline-viewport");
       if (!timeline || !viewport) return;
 
-      const totalYears = timeline.querySelectorAll(".year-axis > span").length;
+      const yearSpans = Array.from(timeline.querySelectorAll(".year-axis > span[data-year]"));
+      const years = yearSpans.map((span) => Number(span.dataset.year));
+      const totalYears = years.length;
       if (!totalYears) return;
 
+      const yearSpanPct = 100 / totalYears;
+      const allEvents = Array.from(timeline.querySelectorAll(".timeline-event"));
+      const eventsByYear = new Map(years.map((year) => [year, []]));
+
+      allEvents.forEach((event) => {
+        const rawPosition = Number.parseFloat(getComputedStyle(event).getPropertyValue("--x"));
+        if (!Number.isFinite(rawPosition)) return;
+        const yearIndex = Math.min(totalYears - 1, Math.max(0, Math.floor(rawPosition / yearSpanPct)));
+        const year = years[yearIndex];
+        event.dataset.rawX = String(rawPosition);
+        event.dataset.yearIndex = String(yearIndex);
+        event.dataset.year = String(year);
+        eventsByYear.get(year)?.push(event);
+      });
+
+      const currentYear = new Date().getFullYear();
+      let pastYearCount = 0;
+      for (let i = 0; i < totalYears - 1; i += 1) {
+        const year = years[i];
+        const yearEvents = eventsByYear.get(year) || [];
+        const allCompleted = yearEvents.length > 0 && yearEvents.every((el) => el.classList.contains("past"));
+        if (year < currentYear || allCompleted) {
+          pastYearCount = i + 1;
+        } else {
+          break;
+        }
+      }
+
+      const pastYears = years.slice(0, pastYearCount);
+      const formatYearRange = (list) => (list.length <= 1 ? `${list[0]}` : `${list[0]}–${list[list.length - 1]}`);
+      const formatCompactRange = (list) => (list.length <= 1 ? `${list[0]}` : `'${String(list[0]).slice(-2)}–'${String(list[list.length - 1]).slice(-2)}`);
+      const pastRangeText = pastYears.length ? formatYearRange(pastYears) : "";
+      const pastCompactText = pastYears.length ? formatCompactRange(pastYears) : "";
+
+      const togglePastBtn = document.getElementById("toggle-past-years");
+      const collapsedAxisBtn = document.getElementById("collapsed-axis-toggle");
+      const yearJumpButtons = Array.from(document.querySelectorAll(".year-jump"));
+
+      // Insert collapsed track stubs into each lane so the folded column spans the full timeline height.
+      const collapsedStubs = [];
+      timeline.querySelectorAll(".timeline-lane").forEach((lane) => {
+        const track = lane.querySelector(".timeline-track");
+        if (!track || lane.querySelector(".collapsed-track-stub")) return;
+        const stub = document.createElement("div");
+        stub.className = "collapsed-track-stub";
+        stub.setAttribute("aria-hidden", "true");
+        if (pastRangeText) {
+          stub.title = `클릭하여 지나간 해(${pastRangeText}) 펼치기`;
+        }
+        lane.insertBefore(stub, track);
+        collapsedStubs.push(stub);
+      });
+
+      // Mark past year headers with an interactive fold affordance when expanded.
+      yearSpans.forEach((span, idx) => {
+        if (idx >= pastYearCount) return;
+        span.classList.add("is-past-year");
+        span.setAttribute("role", "button");
+        span.setAttribute("tabindex", "0");
+        span.setAttribute("aria-label", `지나간 해(${pastRangeText}) 접기`);
+        span.title = `클릭하여 지나간 해(${pastRangeText}) 접기`;
+        const chip = document.createElement("em");
+        chip.className = "year-fold-chip";
+        chip.style.fontStyle = "normal";
+        chip.textContent = "접기 ▾";
+        span.appendChild(chip);
+      });
+
+      if (collapsedAxisBtn && pastYears.length) {
+        const labelEl = collapsedAxisBtn.querySelector(".collapsed-years-label");
+        if (labelEl) labelEl.textContent = pastCompactText;
+        collapsedAxisBtn.setAttribute("aria-label", `접힌 지나간 해 펼치기 (${pastRangeText})`);
+        collapsedAxisBtn.title = `클릭하여 지나간 해(${pastRangeText}) 펼치기`;
+      }
+
+      if (!pastYears.length && togglePastBtn) {
+        togglePastBtn.hidden = true;
+      }
+
+      let pastCollapsed = pastYears.length > 0;
+
       const clampEventsToYears = () => {
-        const hide2026 = timeline.classList.contains("hide-2026");
-        const visibleYears = hide2026 ? totalYears - 1 : totalYears;
-        timeline.querySelectorAll(".timeline-event").forEach((event) => {
-          const rawPosition = Number.parseFloat(getComputedStyle(event).getPropertyValue("--x"));
-          if (!Number.isFinite(rawPosition)) return;
-          if (hide2026 && rawPosition < 20) return;
+        const collapsedCount = pastCollapsed ? pastYearCount : 0;
+        const visibleYears = totalYears - collapsedCount;
+        const collapsedSpanPct = collapsedCount * yearSpanPct;
+        const visibleSpanPct = 100 - collapsedSpanPct;
+
+        allEvents.forEach((event) => {
+          const rawPosition = Number.parseFloat(event.dataset.rawX);
+          const fullYearIndex = Number(event.dataset.yearIndex);
+          if (!Number.isFinite(rawPosition) || !Number.isFinite(fullYearIndex)) return;
+          if (fullYearIndex < collapsedCount) return;
 
           const track = event.parentElement;
           const trackWidth = track.clientWidth;
           const eventWidth = event.offsetWidth;
           if (!trackWidth || !eventWidth) return;
 
-          const effectivePosition = hide2026 ? ((rawPosition - 20) / 80) * 100 : rawPosition;
+          const effectivePosition = collapsedCount > 0
+            ? ((rawPosition - collapsedSpanPct) / visibleSpanPct) * 100
+            : rawPosition;
           const yearIndex = Math.min(visibleYears - 1, Math.max(0, Math.floor(effectivePosition / (100 / visibleYears))));
           const yearWidth = trackWidth / visibleYears;
           const inset = 8;
@@ -1466,44 +1725,103 @@
         });
       };
 
-      const togglePastBtn = document.getElementById("toggle-past-2026");
-      const setHide2026 = (hidden) => {
-        timeline.classList.toggle("hide-2026", hidden);
-        if (togglePastBtn) {
-          togglePastBtn.setAttribute("aria-pressed", String(hidden));
-          togglePastBtn.textContent = hidden ? "2026 다시 보기" : "2026 종료 숨기기";
+      const applyPastCollapse = (collapsed) => {
+        pastCollapsed = pastYears.length > 0 && collapsed;
+        const collapsedCount = pastCollapsed ? pastYearCount : 0;
+        const visibleYears = totalYears - collapsedCount;
+
+        timeline.classList.toggle("past-collapsed", pastCollapsed);
+        timeline.style.setProperty("--timeline-years", String(visibleYears));
+        if (pastCollapsed) {
+          const minWidth = Math.max(760, 124 + 48 + visibleYears * 280);
+          timeline.style.minWidth = `${minWidth}px`;
+        } else {
+          timeline.style.minWidth = "";
         }
+
+        yearSpans.forEach((span, idx) => {
+          span.classList.toggle("is-collapsed-year", pastCollapsed && idx < collapsedCount);
+        });
+
+        allEvents.forEach((event) => {
+          const fullYearIndex = Number(event.dataset.yearIndex);
+          const isHidden = pastCollapsed && fullYearIndex < collapsedCount;
+          event.classList.toggle("is-collapsed-event", isHidden);
+          event.classList.toggle("is-visible-event", !isHidden);
+        });
+
+        yearJumpButtons.forEach((btn) => {
+          const year = Number(btn.dataset.year);
+          const isCollapsed = pastCollapsed && pastYears.includes(year);
+          btn.classList.toggle("is-collapsed", isCollapsed);
+          btn.title = isCollapsed ? `클릭하면 ${year}년을 펼치고 이동` : `${year}년으로 이동`;
+        });
+
+        if (togglePastBtn && pastYears.length) {
+          togglePastBtn.setAttribute("aria-expanded", String(!pastCollapsed));
+          togglePastBtn.textContent = pastCollapsed
+            ? `▸ 지난 해 펼치기 (${pastRangeText})`
+            : `▾ 지난 해 접기 (${pastRangeText})`;
+        }
+
+        if (collapsedAxisBtn) {
+          collapsedAxisBtn.setAttribute("aria-expanded", String(!pastCollapsed));
+        }
+
         requestAnimationFrame(clampEventsToYears);
       };
 
       if (togglePastBtn) {
         togglePastBtn.addEventListener("click", () => {
-          const next = !timeline.classList.contains("hide-2026");
-          setHide2026(next);
+          applyPastCollapse(!pastCollapsed);
           viewport.scrollLeft = 0;
         });
       }
 
-      document.querySelectorAll(".year-jump").forEach((btn) => {
+      if (collapsedAxisBtn) {
+        collapsedAxisBtn.addEventListener("click", () => {
+          applyPastCollapse(false);
+          viewport.scrollLeft = 0;
+        });
+      }
+
+      yearSpans.forEach((span, idx) => {
+        if (idx >= pastYearCount) return;
+        const collapseFromHeader = () => {
+          applyPastCollapse(true);
+          viewport.scrollLeft = 0;
+        };
+        span.addEventListener("click", collapseFromHeader);
+        span.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            collapseFromHeader();
+          }
+        });
+      });
+
+      yearJumpButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const year = btn.dataset.year;
-          if (year === "2026" && timeline.classList.contains("hide-2026")) {
-            setHide2026(false);
+          const year = Number(btn.dataset.year);
+          if (pastCollapsed && pastYears.includes(year)) {
+            applyPastCollapse(false);
           }
           requestAnimationFrame(() => {
-            const hide2026 = timeline.classList.contains("hide-2026");
-            const visibleYears = hide2026 ? totalYears - 1 : totalYears;
-            const startYear = hide2026 ? 2027 : 2026;
-            const idx = Math.max(0, Number(year) - startYear);
+            const collapsedCount = pastCollapsed ? pastYearCount : 0;
+            const visibleYears = totalYears - collapsedCount;
+            const startYear = years[collapsedCount];
+            const idx = Math.max(0, year - startYear);
             const track = timeline.querySelector(".timeline-track");
             if (!track) return;
+            const collapsedOffset = pastCollapsed && collapsedAxisBtn ? collapsedAxisBtn.offsetWidth : 0;
             const yearWidth = track.clientWidth / visibleYears;
-            viewport.scrollTo({ left: Math.round(idx * yearWidth), behavior: "smooth" });
+            const targetLeft = idx === 0 ? 0 : Math.round(collapsedOffset + idx * yearWidth);
+            viewport.scrollTo({ left: targetLeft, behavior: "smooth" });
           });
         });
       });
 
-      requestAnimationFrame(clampEventsToYears);
+      applyPastCollapse(pastCollapsed);
       window.addEventListener("resize", clampEventsToYears, { passive: true });
 
       let pointerId = null;
@@ -1525,6 +1843,7 @@
 
       viewport.addEventListener("pointerdown", (event) => {
         if (event.pointerType !== "mouse" || event.button !== 0) return;
+        if (event.target.closest("button")) return;
         pointerId = event.pointerId;
         startX = event.clientX;
         startScrollLeft = viewport.scrollLeft;
@@ -1554,9 +1873,15 @@
       viewport.addEventListener("pointerup", endDrag);
       viewport.addEventListener("pointercancel", endDrag);
       viewport.addEventListener("click", (event) => {
-        if (!suppressClick) return;
-        event.preventDefault();
-        event.stopPropagation();
+        if (suppressClick) {
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+        if (pastCollapsed && event.target.closest(".collapsed-track-stub")) {
+          applyPastCollapse(false);
+          viewport.scrollLeft = 0;
+        }
       }, true);
     })();
   </script>
