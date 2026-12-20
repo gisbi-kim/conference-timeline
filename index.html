@@ -264,10 +264,26 @@
       background: #f5f7f6;
       border: 1.5px dashed #828e87;
     }
-    .timeline-legend .past {
-      background: #cfd5d1;
-      border: 1px solid #96a09a;
-    }
+      .timeline-legend .past {
+        background: #cfd5d1;
+        border: 1px solid #96a09a;
+      }
+      .timeline-legend .deadline-confirmed-key {
+        width: 8px;
+        height: 8px;
+        border-radius: 1.5px;
+        transform: rotate(45deg);
+        background: #c84b17;
+        box-shadow: 0 0 0 1px rgba(200, 75, 23, .32);
+      }
+      .timeline-legend .deadline-estimated-key {
+        width: 8px;
+        height: 8px;
+        border-radius: 1.5px;
+        transform: rotate(45deg);
+        background: #fffaf0;
+        border: 2px solid #bf781d;
+      }
 
     .timeline-toolbar {
       display: flex;
@@ -321,7 +337,12 @@
 
     .timeline {
       --collapsed-col: 0px;
+      --track-y: 29px;
       min-width: 2100px;
+    }
+
+    .timeline.hide-deadlines {
+      --track-y: 50%;
     }
 
     .timeline.past-collapsed {
@@ -333,8 +354,15 @@
     .timeline.past-collapsed .year-axis > span.is-collapsed-year,
     .timeline.past-collapsed .today-pill,
     .timeline.past-collapsed .timeline-event.is-collapsed-event,
-    .timeline.past-collapsed .timeline-event.past {
+    .timeline.past-collapsed .timeline-event.past,
+    .timeline.past-collapsed .deadline-marker.is-collapsed-deadline,
+    .timeline.past-collapsed .deadline-span.is-collapsed-span {
       display: none;
+    }
+
+    .timeline.hide-deadlines .deadline-marker,
+    .timeline.hide-deadlines .deadline-span {
+      display: none !important;
     }
 
     .timeline.past-collapsed .timeline-event.is-visible-event {
@@ -408,7 +436,7 @@
       position: absolute;
       left: 6px;
       right: 6px;
-      top: calc(50% - 1px);
+      top: calc(var(--track-y) - 1px);
       border-top: 2px dotted #b7c2bc;
     }
 
@@ -482,10 +510,22 @@
       color: var(--green);
     }
 
-    .timeline-toolbar button.past-toggle {
+    .timeline-toolbar button.past-toggle,
+    .timeline-toolbar button.deadline-toggle {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+    }
+
+    .timeline-toolbar button.deadline-toggle[aria-pressed="true"] {
+      border-color: #df9a78;
+      background: #fff2eb;
+      color: #9a340b;
+    }
+
+    .timeline-toolbar button.deadline-toggle[aria-pressed="true"]:hover {
+      border-color: #c84b17;
+      background: #ffe7db;
     }
 
     .timeline-toolbar button.past-toggle[aria-expanded="false"] {
@@ -526,7 +566,7 @@
 
     .today-pill {
       position: absolute;
-      left: 19.34%;
+      left: 19.37%;
       bottom: 3px;
       z-index: 2;
       transform: translateX(-50%);
@@ -582,8 +622,12 @@
     }
 
     .timeline-lane {
-      min-height: 54px;
+      min-height: 76px;
       border-bottom: 1px solid #edf1ee;
+    }
+
+    .timeline.hide-deadlines .timeline-lane {
+      min-height: 54px;
     }
 
     .timeline-lane:last-child {
@@ -591,13 +635,19 @@
     }
 
     .timeline-lane.main-conference {
-      min-height: 58px;
+      --track-y: 31px;
+      min-height: 80px;
       margin: 2px 0;
       overflow: clip;
       background: linear-gradient(90deg, #eaf7ef, #f8fcf9);
       border: 1px solid #b7d8c3;
       border-left: 0;
       border-radius: 0 8px 8px 0;
+    }
+
+    .timeline.hide-deadlines .timeline-lane.main-conference {
+      --track-y: 50%;
+      min-height: 58px;
     }
 
     .lane-name {
@@ -661,7 +711,7 @@
       position: relative;
       min-width: 0;
       background-image:
-        linear-gradient(to right, transparent calc(19.34% - 1px), rgba(24, 78, 58, .32) calc(19.34% - 1px) calc(19.34% + 1px), transparent calc(19.34% + 1px)),
+        linear-gradient(to right, transparent calc(19.37% - 1px), rgba(24, 78, 58, .32) calc(19.37% - 1px) calc(19.37% + 1px), transparent calc(19.37% + 1px)),
         repeating-linear-gradient(to right, transparent 0 calc(100% / var(--timeline-years) - 2px), var(--year-line) calc(100% / var(--timeline-years) - 2px) calc(100% / var(--timeline-years)));
     }
 
@@ -682,7 +732,7 @@
       content: "";
       position: absolute;
       left: 0;
-      top: calc(50% - 3px);
+      top: calc(var(--track-y) - 3px);
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -695,17 +745,165 @@
       z-index: 0;
       left: 0;
       right: 0;
-      top: calc(50% - 1px);
+      top: calc(var(--track-y) - 1.5px);
       height: 3px;
       border-radius: 999px;
       background: var(--track-line);
     }
 
-    .timeline-event {
+    .deadline-span {
       position: absolute;
       z-index: 1;
+      top: calc(var(--track-y) - 1.5px);
+      height: 3px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .deadline-span.confirmed {
+      top: calc(var(--track-y) - 2px);
+      height: 4px;
+      background: linear-gradient(90deg, rgba(200, 75, 23, .85), rgba(200, 75, 23, .22));
+    }
+
+    .deadline-span.estimated {
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(191, 120, 29, .62) 0 5px,
+        rgba(191, 120, 29, .10) 5px 9px
+      );
+    }
+
+    .deadline-span.past {
+      background: rgba(140, 152, 145, .42);
+    }
+
+    .deadline-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      cursor: help;
+    }
+
+    .deadline-pin {
+      position: absolute;
+      z-index: 2;
+      top: var(--track-y);
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 1.5px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      transition: transform .15s ease;
+    }
+
+    .deadline-stem {
+      position: absolute;
+      z-index: 2;
+      top: calc(var(--track-y) + 4px);
+      left: 0;
+      width: 0;
+      height: 22px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .deadline-pill {
+      position: absolute;
+      z-index: 4;
+      top: calc(var(--track-y) + 26px);
+      left: var(--pill-offset, 0px);
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: .59rem;
+      font-weight: 760;
+      letter-spacing: -.01em;
+      line-height: 1.3;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(24, 34, 29, .06);
+      transition: box-shadow .15s ease, filter .15s ease;
+    }
+
+    .deadline-marker.confirmed .deadline-pin {
+      background: #c84b17;
+      border: 1.5px solid #fff;
+      box-shadow: 0 0 0 1.5px rgba(200, 75, 23, .36);
+    }
+
+    .deadline-marker.confirmed .deadline-stem {
+      border-left: 1.5px solid rgba(200, 75, 23, .65);
+    }
+
+    .deadline-marker.confirmed .deadline-pill {
+      background: #fff1ea;
+      border: 1px solid #df926d;
+      color: #9a340b;
+    }
+
+    .deadline-marker.estimated .deadline-pin {
+      background: #fffaf0;
+      border: 2px solid #bf781d;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .85);
+    }
+
+    .deadline-marker.estimated .deadline-stem {
+      border-left: 1.5px dashed rgba(191, 120, 29, .62);
+    }
+
+    .deadline-marker.estimated .deadline-pill {
+      background: #fef9ef;
+      border: 1px dashed #cfa05e;
+      color: #845112;
+    }
+
+    .deadline-marker.past .deadline-pin {
+      background: #98a39d;
+      border: 1.5px solid #f4f6f5;
+    }
+
+    .deadline-marker.past .deadline-stem {
+      border-left: 1.5px solid #c2cbc6;
+    }
+
+    .deadline-marker.past .deadline-pill {
+      background: #eef1ef;
+      border: 1px solid #c5cdc8;
+      color: #67726c;
+      box-shadow: none;
+    }
+
+    .deadline-marker:hover .deadline-pin,
+    .deadline-marker:focus-visible .deadline-pin {
+      z-index: 8;
+      transform: translate(-50%, -50%) rotate(45deg) scale(1.25);
+    }
+
+    .deadline-marker:hover .deadline-pill,
+    .deadline-marker:focus-visible .deadline-pill {
+      z-index: 9;
+      box-shadow: 0 3px 10px rgba(24, 34, 29, .16);
+      filter: brightness(.98);
+    }
+
+    .deadline-marker:focus-visible {
+      outline: none;
+    }
+
+    .deadline-marker:focus-visible .deadline-pill {
+      outline: 2px solid var(--green);
+      outline-offset: 1px;
+    }
+
+    .timeline-event {
+      position: absolute;
+      z-index: 3;
       left: var(--x);
-      top: 50%;
+      top: var(--track-y);
       width: clamp(114px, 11%, 180px);
       min-height: 36px;
       padding: 4px 8px;
@@ -1079,6 +1277,7 @@
       .timeline.past-collapsed .timeline-lane { grid-template-columns: 102px var(--collapsed-col, 40px) minmax(0, 1fr); }
       .lane-name { padding: 0 8px 0 10px; font-size: .74rem; }
       .timeline-lane.main-conference .lane-name { padding-left: 10px; padding-right: 6px; }
+      .deadline-pill { padding: 1px 5px; font-size: .55rem; }
       .group-title-text { padding-left: 10px; }
       .timeline-note { margin-left: 102px; }
       .table-shell { border-radius: 14px; }
@@ -1114,8 +1313,10 @@
       .timeline-viewport { overflow: visible; max-height: none; padding: 0 8px 8px; }
       .timeline-axis, .axis-spacer, .lane-name, .group-title-text { position: static; box-shadow: none; }
       .timeline { min-width: 0; }
-      .timeline-lane { min-height: 44px; }
+      .timeline-lane { min-height: 68px; }
+      .timeline.hide-deadlines .timeline-lane { min-height: 44px; }
       .timeline-event { min-height: 40px; padding: 2px 5px; box-shadow: none; }
+      .deadline-pill { box-shadow: none; }
       .table-shell { overflow: visible; max-height: none; border-radius: 0; box-shadow: none; }
       table { font-size: 7.2pt; }
       th, td { padding: 7px; }
@@ -1137,9 +1338,9 @@
         <p class="eyebrow">Conference Location Index</p>
         <h1>2026–2030 주요 학회 개최지 통합표</h1>
         <div class="hero-meta" aria-label="문서 정보">
-          <span>업데이트 · 2026년 12월 19일</span>
+          <span>업데이트 · 2026년 12월 20일</span>
           <span>Robotics · Vision · ML · AI</span>
-          <span>29개 주요 학회</span>
+          <span>29개 학회 · 개최일 및 투고 마감</span>
         </div>
       </div>
       <a class="hero-link" href="https://gisbi-kim.github.io/conference-explorers/" target="_blank" rel="noopener noreferrer">2026 Conference Explorers ↗</a>
@@ -1175,7 +1376,9 @@
             <span><i class="oceania" aria-hidden="true"></i> 오세아니아</span>
             <span><i class="africa" aria-hidden="true"></i> 아프리카</span>
             <span><i class="unknown" aria-hidden="true"></i> 지역 미정</span>
-            <span><i class="past" aria-hidden="true"></i> 종료 · 12/19 기준</span>
+            <span><i class="deadline-confirmed-key" aria-hidden="true"></i> 확정 마감</span>
+            <span><i class="deadline-estimated-key" aria-hidden="true"></i> 추정 마감(예년)</span>
+            <span><i class="past" aria-hidden="true"></i> 종료 · 12/20 기준</span>
           </span>
         </figcaption>
         <div class="timeline-toolbar" aria-label="타임라인 보기 옵션">
@@ -1188,6 +1391,7 @@
             <button type="button" class="year-jump" data-year="2030">2030</button>
           </div>
           <div class="toolbar-group">
+            <button type="button" id="toggle-deadlines" class="deadline-toggle" aria-pressed="true" title="각 학회 수평선의 투고 마감 마커 표시/숨기기">◆ 제출 마감 표시</button>
             <button type="button" id="toggle-past-years" class="past-toggle" aria-expanded="false">▸ 지난 해 펼치기 (2026)</button>
           </div>
         </div>
@@ -1201,7 +1405,7 @@
               </button>
               <div class="year-axis">
                 <span data-year="2026" class="is-collapsed-year">2026</span><span data-year="2027">2027</span><span data-year="2028">2028</span><span data-year="2029">2029</span><span data-year="2030">2030</span>
-                <em class="today-pill" title="기준일 2026-12-19">12/19</em>
+                <em class="today-pill" title="기준일 2026-12-20">12/20</em>
               </div>
             </div>
 
@@ -1525,7 +1729,7 @@
               </div>
             </div>
 
-            <p class="timeline-note">도시 또는 권역이 공개된 일정과 TBA 일정 표시 · 날짜 미공개 일정의 월 위치는 예년 개최 시기를 기준으로 추정 · IFAC World Congress는 3년 주기로 2027·2028·2030 미개최 · 클릭하면 해당 연도 홈페이지 또는 학회·개최기관의 공식 발표로 이동</p>
+            <p class="timeline-note">각 행 수평선의 마름모(◆ 확정 · ◇ 예년 기준 추정, <code>~</code> 표기)는 해당 연도 학회 본문(또는 1차 초록) 투고 마감 시점이며, 수평선 위 강조 구간은 마감부터 학회 개최까지의 리드타임을 나타냄 · 마커에 마우스를 올리면 초록·본문·LBR 등 세부 일정을 확인 가능 · 실제 투고 전 반드시 해당 연도 공식 CFP를 재확인</p>
           </div>
         </div>
       </figure>
@@ -1533,6 +1737,15 @@
     </section>
 
     <details open style="margin-top:24px">
+      <summary>2026.12.20 업데이트 · 전 학회 수평선 투고 마감일(확정·예년 추정) 표시 추가</summary>
+      <ul>
+        <li>29개 전체 학회(30개 타임라인 행)의 수평선 위에 정규 논문(OCEANS는 초록, RSS 2027은 1·2단계) 투고 마감 마커와 개최일까지의 리드타임 연결 구간을 추가.</li>
+        <li>2026-12-20 기준 공식 발표된 예정 마감일은 실선 주황 마름모(◆)로 표시: <a href="https://aberdeen27.oceansconference.org/">OCEANS 2027 Aberdeen</a> 초록 1/15, <a href="https://icml.cc/Conferences/2027/CallForPapers">ICML 2027</a> 초록 1/14·본문 1/22, <a href="https://2027.ieee-iros.org/">IROS 2027</a> 3/1, <a href="https://2027.ieeecase.org/">IEEE CASE 2027</a> 3/1, <a href="https://ieee-itsc.org/2027/">ITSC 2027</a> 3/1, <a href="https://roboticsconference.org/information/cfp/">RSS 2027</a> 2단계 최종본 4/16(1단계 확장초록 2026-12-04 통과분 대상), <a href="https://icros.org/eng/sub/sub04_1.asp">ICCAS 2027</a> 5/31.</li>
+        <li>2026년 중 마감된 2027년 상반기 학회 마감일(AAAI ’27 7/28, WACV ’27 6/26·8/28, 3DV ’27 8/28, ICRA ’27 9/16, <a href="https://humanrobotinteraction.org/2027/">HRI ’27</a> 초록 9/11·본문 9/18·LBR 12/8, ICLR ’27 9/25, AAMAS ’27 10/8, RoboSoft ’27 10/15, IV ’27 11/15, CVPR ’27 11/16, RSS ’27 1차 12/4)은 종료(회색) 상태로 2026년 구간 및 각 학회 카드 툴팁에 함께 수록.</li>
+        <li>공식 CFP 미발표 회차(HRI ’28~’31 매년 9월 중하순 추정 등 2027~2030년 중 도래하는 차기 마감일)는 각 학회의 다년간 역사적 투고 패턴을 기준으로 점선 마름모(◇) 및 물결표(<code>~</code>)로 추정 배치했으며, 상단 <code>◆ 제출 마감 표시</code> 버튼으로 표시 여부를 전환 가능.</li>
+      </ul>
+    </details>
+    <details style="margin-top:24px">
       <summary>2026.12.19 업데이트 · 공식 출처와 확인 사항</summary>
       <ul>
         <li><a href="https://www.ieee-ras.org/event/2030-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-74938/">IROS 2030 (IEEE RAS)</a> · <a href="https://www.jaarbeurs.nl/artikelen/royal-dutch-jaarbeurs-haalt-grootste-internationale-wetenschappelijke-congres-ooit-naar-utrecht">Royal Dutch Jaarbeurs 공식 발표(2026.12.15)</a>: Utrecht, Netherlands, 9/23–27, Royal Jaarbeurs Utrecht (Halls 7–10) 반영.</li>
@@ -1598,8 +1811,8 @@
     </details>
 
     <footer>
-      <span>기준일 이후 일정과 venue는 변경될 수 있으므로 출장 예약 전 공식 사이트를 다시 확인하세요.</span>
-      <span>Updated · 2026.12.19</span>
+      <span>기준일 이후 개최 일정·투고 마감일(특히 <code>~</code> 추정치)과 venue는 변경될 수 있으므로 투고 및 출장 예약 전 반드시 공식 CFP를 확인하세요.</span>
+      <span>Updated · 2026.12.20</span>
     </footer>
   </main>
 
@@ -1627,6 +1840,397 @@
         event.dataset.yearIndex = String(yearIndex);
         event.dataset.year = String(year);
         eventsByYear.get(year)?.push(event);
+      });
+
+      const REFERENCE_DATE = "2026-12-20";
+
+      // Verified official submission deadlines (confirmed: true) and multi-year historical estimates (confirmed: false)
+      // across all 30 conference lanes (29 conferences) for the 2026–2030 timeline window.
+      const CONFERENCE_DEADLINES = {
+        "ICRA": {
+          prior2026Tooltip: "투고 마감: 2025-09-15 (종료)",
+          items: [
+            { edition: 2027, date: "2026-09-16", confirmed: true, label: "'27 마감 9/16", detail: "ICRA 2027 (Seoul) 본문 투고 마감: 2026-09-16 (당초 9/15에서 연장 · 마감 종료)" },
+            { edition: 2028, date: "2027-09-15", confirmed: false, label: "'28 마감 ~9/15", detail: "ICRA 2028 (Rio de Janeiro) 본문 마감 추정: 2027년 9월 중순 (매년 9/15경 고정 패턴)" },
+            { edition: 2029, date: "2028-09-15", confirmed: false, label: "'29 마감 ~9/15", detail: "ICRA 2029 (Milan) 본문 마감 추정: 2028년 9월 중순 (매년 9/15경 고정 패턴)" },
+            { edition: 2030, date: "2029-09-15", confirmed: false, label: "'30 마감 ~9/15", detail: "ICRA 2030 (Bangkok) 본문 마감 추정: 2029년 9월 중순 (매년 9/15경 고정 패턴)" },
+            { edition: 2031, date: "2030-09-15", confirmed: false, label: "'31 마감 ~9/15", detail: "ICRA 2031 본문 마감 추정: 2030년 9월 중순 (매년 9/15경 고정 패턴)" }
+          ]
+        },
+        "IROS": {
+          items: [
+            { edition: 2026, date: "2026-03-02", confirmed: true, label: "'26 마감 3/2", detail: "IROS 2026 (Pittsburgh) 본문 투고 마감: 2026-03-02 AoE (종료)" },
+            { edition: 2027, date: "2027-03-01", confirmed: true, label: "'27 마감 3/1", detail: "IROS 2027 (Florence) 본문 투고 마감: 2027-03-01 (공식 발표 기준)" },
+            { edition: 2028, date: "2028-03-01", confirmed: false, label: "'28 마감 ~3/1", detail: "IROS 2028 (Sydney) 본문 마감 추정: 2028년 3월 1일경 (매년 3/1 전후 고정 패턴)" },
+            { edition: 2029, date: "2029-03-01", confirmed: false, label: "'29 마감 ~3/1", detail: "IROS 2029 (Anaheim) 본문 마감 추정: 2029년 3월 1일경 (매년 3/1 전후 고정 패턴)" },
+            { edition: 2030, date: "2030-03-01", confirmed: false, label: "'30 마감 ~3/1", detail: "IROS 2030 (Utrecht) 본문 마감 추정: 2030년 3월 1일경 (매년 3/1 전후 고정 패턴)" }
+          ]
+        },
+        "RSS": {
+          items: [
+            { edition: 2026, date: "2026-01-30", confirmed: true, label: "'26 마감 1/30", detail: "RSS 2026 (Sydney) 본문 투고 마감: 2026년 1월 말 (기존 단일 마감제 · 종료)" },
+            { edition: 2027, date: "2026-12-04", spanEndDate: "2027-04-16", confirmed: true, label: "'27 1차 12/4", detail: "RSS 2027 (Athens) 1단계 확장 초록 필수 마감: 2026-12-04 AoE (2단계 심사제 도입 · 1차 마감 종료)" },
+            { edition: 2027, date: "2027-04-16", confirmed: true, label: "'27 2차 4/16", detail: "RSS 2027 (Athens) 2단계 최종 논문 마감: 2027-04-16 AoE (1차 확장 초록 통과 논문 대상)" },
+            { edition: 2028, date: "2027-12-06", confirmed: false, label: "'28 마감 ~12–1월", detail: "RSS 2028 투고 마감 추정: 2027년 12월 초(2단계 심사 유지 시 1차) 또는 2028년 1월 말(단일 마감 복귀 시)" },
+            { edition: 2029, date: "2028-12-06", confirmed: false, label: "'29 마감 ~12–1월", detail: "RSS 2029 투고 마감 추정: 2028년 12월 초(2단계 심사 시) 또는 2029년 1월 말" },
+            { edition: 2030, date: "2029-12-06", confirmed: false, label: "'30 마감 ~12–1월", detail: "RSS 2030 투고 마감 추정: 2029년 12월 초(2단계 심사 시) 또는 2030년 1월 말" },
+            { edition: 2031, date: "2030-12-06", confirmed: false, label: "'31 마감 ~12–1월", detail: "RSS 2031 투고 마감 추정: 2030년 12월 초(2단계 심사 시) 또는 2031년 1월 말" }
+          ]
+        },
+        "CoRL": {
+          items: [
+            { edition: 2026, date: "2026-05-28", confirmed: true, label: "'26 마감 5/28", detail: "CoRL 2026 (Austin) 투고 마감: 초록 2026-05-26 · 본문 2026-05-28 AoE (종료)" },
+            { edition: 2027, date: "2027-06-01", confirmed: false, label: "'27 마감 ~5–6월", detail: "CoRL 2027 본문 마감 추정: 2027년 5월 말~6월 초 (예년 패턴: 5월 하순~6월 초)" },
+            { edition: 2028, date: "2028-06-01", confirmed: false, label: "'28 마감 ~5–6월", detail: "CoRL 2028 본문 마감 추정: 2028년 5월 말~6월 초 (예년 패턴)" },
+            { edition: 2029, date: "2029-06-01", confirmed: false, label: "'29 마감 ~5–6월", detail: "CoRL 2029 본문 마감 추정: 2029년 5월 말~6월 초 (예년 패턴)" },
+            { edition: 2030, date: "2030-06-01", confirmed: false, label: "'30 마감 ~5–6월", detail: "CoRL 2030 본문 마감 추정: 2030년 5월 말~6월 초 (예년 패턴)" }
+          ]
+        },
+        "iSpaRo": {
+          items: [
+            { edition: 2026, date: "2026-06-16", confirmed: true, label: "'26 마감 6/16", detail: "iSpaRo 2026 (Cologne) 본문 투고 마감: 2026-06-16 (종료)" },
+            { edition: 2027, date: "2027-06-25", confirmed: false, label: "'27 마감 ~6–7월", detail: "iSpaRo 2027 (Cambridge, 12/6–9) 본문 마감 추정: 2027년 6월 하순~7월 초 (공식 CFP TBA · 개최 약 5.5개월 전 기준)" },
+            { edition: 2028, date: "2028-06-15", confirmed: false, label: "'28 마감 ~6월", detail: "iSpaRo 2028 본문 마감 추정: 2028년 6월 중순경 (예년 11월 개최 기준)" },
+            { edition: 2029, date: "2029-06-15", confirmed: false, label: "'29 마감 ~6월", detail: "iSpaRo 2029 본문 마감 추정: 2029년 6월 중순경 (예년 기준)" },
+            { edition: 2030, date: "2030-06-15", confirmed: false, label: "'30 마감 ~6월", detail: "iSpaRo 2030 본문 마감 추정: 2030년 6월 중순경 (예년 기준)" }
+          ]
+        },
+        "IFAC World Congress": {
+          prior2026Tooltip: "정규 논문 마감: 2025-12-05 · 토의/LBR: 2026-02-28 (종료)",
+          items: [
+            { edition: 2026, date: "2026-02-28", confirmed: true, label: "'26 토의·LBR 2/28", detail: "IFAC WC 2026 (Busan) 토의·Late-Breaking 논문 마감: 2026-02-28 (정규 논문은 2025-12-05 마감 종료)" },
+            { edition: 2029, date: "2028-11-01", confirmed: false, label: "'29 마감 ~10–11월", detail: "IFAC WC 2029 (Amsterdam, 7/8–13) 정규 논문 마감 추정: 2028년 10월 말~11월 중순 (개최 약 8–9개월 전 · 3년 주기)" }
+          ]
+        },
+        "HRI": {
+          prior2026Tooltip: "투고 마감: 초록 2025-09-22 · Full Paper 2025-09-30 (종료)",
+          items: [
+            { edition: 2027, date: "2026-09-18", confirmed: true, label: "'27 마감 9/18", detail: "HRI 2027 (Santa Clara) 투고 마감(종료): 초록 2026-09-11 · Full Paper 2026-09-18 · Videos/Demos 11/20 · LBR 12/08 (모두 AoE)" },
+            { edition: 2028, date: "2027-09-20", confirmed: false, label: "'28 마감 ~9월", detail: "HRI 2028 (Sapporo, 3/13–17) Full Paper 마감 추정: 2027년 9월 중하순 (예년: '26년 9/30, '27년 9/18 · LBR은 12월 초경)" },
+            { edition: 2029, date: "2028-09-20", confirmed: false, label: "'29 마감 ~9월", detail: "HRI 2029 Full Paper 마감 추정: 2028년 9월 중하순 (LBR은 2028년 12월 초경 추정)" },
+            { edition: 2030, date: "2029-09-20", confirmed: false, label: "'30 마감 ~9월", detail: "HRI 2030 Full Paper 마감 추정: 2029년 9월 중하순 (LBR은 2029년 12월 초경 추정)" },
+            { edition: 2031, date: "2030-09-20", confirmed: false, label: "'31 마감 ~9월", detail: "HRI 2031 Full Paper 마감 추정: 2030년 9월 중하순 (LBR은 2030년 12월 초경 추정)" }
+          ]
+        },
+        "WAFR": {
+          items: [
+            { edition: 2026, date: "2026-02-01", confirmed: true, label: "'26 마감 2/1", detail: "WAFR 2026 (Oulu) 본문 투고 마감: 2026-02-01 (당초 1/15에서 연장 · 격년 개최 · 종료)" },
+            { edition: 2028, date: "2028-01-25", confirmed: false, label: "'28 마감 ~1월 말", detail: "WAFR 2028 본문 마감 추정: 2028년 1월 중하순~2월 초 (격년 짝수 해 개최 패턴)" },
+            { edition: 2030, date: "2030-01-25", confirmed: false, label: "'30 마감 ~1월 말", detail: "WAFR 2030 본문 마감 추정: 2030년 1월 중하순~2월 초 (격년 짝수 해 개최 패턴)" }
+          ]
+        },
+        "Humanoids": {
+          items: [
+            { edition: 2026, date: "2026-07-24", confirmed: true, label: "'26 마감 7/24", detail: "Humanoids 2026 (Santa Clara) 본문 투고 마감: 2026-07-24 (수정 기한 7/27 · 종료)" },
+            { edition: 2027, date: "2027-07-15", confirmed: false, label: "'27 마감 ~6–7월", detail: "Humanoids 2027 본문 마감 추정: 2027년 6월 말~7월 하순 (예년 11–12월 개최 기준 약 4.5–5개월 전)" },
+            { edition: 2028, date: "2028-07-15", confirmed: false, label: "'28 마감 ~6–7월", detail: "Humanoids 2028 본문 마감 추정: 2028년 6월 말~7월 하순 (예년 기준)" },
+            { edition: 2029, date: "2029-07-15", confirmed: false, label: "'29 마감 ~6–7월", detail: "Humanoids 2029 본문 마감 추정: 2029년 6월 말~7월 하순 (예년 기준)" },
+            { edition: 2030, date: "2030-07-15", confirmed: false, label: "'30 마감 ~6–7월", detail: "Humanoids 2030 본문 마감 추정: 2030년 6월 말~7월 하순 (예년 기준)" }
+          ]
+        },
+        "RoboSoft": {
+          prior2026Tooltip: "정규 논문 마감: 2025년 10월 중순경 (종료)",
+          items: [
+            { edition: 2027, date: "2026-10-15", confirmed: true, label: "'27 마감 10/15", detail: "RoboSoft 2027 (Brisbane) 정규 논문 마감: 2026-10-15 (종료 · Extended Abstract는 2027-02-15)" },
+            { edition: 2028, date: "2027-10-20", confirmed: false, label: "'28 마감 ~10–11월", detail: "RoboSoft 2028 (Edmonton, 4/23–29) 정규 논문 마감 추정: 2027년 10월 중순~11월 초" },
+            { edition: 2029, date: "2028-10-15", confirmed: false, label: "'29 마감 ~10월", detail: "RoboSoft 2029 정규 논문 마감 추정: 2028년 10월 중순경 (예년 4월 개최 기준)" },
+            { edition: 2030, date: "2029-10-15", confirmed: false, label: "'30 마감 ~10월", detail: "RoboSoft 2030 정규 논문 마감 추정: 2029년 10월 중순경 (예년 4월 개최 기준)" },
+            { edition: 2031, date: "2030-10-15", confirmed: false, label: "'31 마감 ~10월", detail: "RoboSoft 2031 정규 논문 마감 추정: 2030년 10월 중순경 (예년 4월 개최 기준)" }
+          ]
+        },
+        "IEEE CASE": {
+          items: [
+            { edition: 2026, date: "2026-03-15", confirmed: true, label: "'26 마감 3/15", detail: "IEEE CASE 2026 (Shenyang) 본문 투고 마감: 2026-03-15 (종료)" },
+            { edition: 2027, date: "2027-03-01", confirmed: true, label: "'27 마감 3/1", detail: "IEEE CASE 2027 (Linz) 정규·특별세션 논문 투고 마감: 2027-03-01 (공식 발표 기준)" },
+            { edition: 2028, date: "2028-03-01", confirmed: false, label: "'28 마감 ~3월 초", detail: "IEEE CASE 2028 (Chicago) 본문 마감 추정: 2028년 3월 초~중순 (예년 3/1–3/15 패턴)" },
+            { edition: 2029, date: "2029-03-01", confirmed: false, label: "'29 마감 ~3월 초", detail: "IEEE CASE 2029 본문 마감 추정: 2029년 3월 초~중순 (예년 패턴)" },
+            { edition: 2030, date: "2030-03-01", confirmed: false, label: "'30 마감 ~3월 초", detail: "IEEE CASE 2030 본문 마감 추정: 2030년 3월 초~중순 (예년 패턴)" }
+          ]
+        },
+        "IV": {
+          prior2026Tooltip: "본문 투고 마감: 2025-11-15 (종료)",
+          items: [
+            { edition: 2027, date: "2026-11-15", confirmed: true, label: "'27 마감 11/15", detail: "IEEE IV 2027 (Perth) 정규 논문 마감: 2026-11-15 (종료 · Industry 트랙은 2027-03-15)" },
+            { edition: 2028, date: "2027-11-15", confirmed: false, label: "'28 마감 ~11/15", detail: "IEEE IV 2028 (Barcelona) 정규 논문 마감 추정: 2027년 11월 중순 ('26·'27년 연속 전년도 11/15 마감 패턴)" },
+            { edition: 2029, date: "2028-11-15", confirmed: false, label: "'29 마감 ~11/15", detail: "IEEE IV 2029 정규 논문 마감 추정: 2028년 11월 중순 (예년 11/15 패턴)" },
+            { edition: 2030, date: "2029-11-15", confirmed: false, label: "'30 마감 ~11/15", detail: "IEEE IV 2030 정규 논문 마감 추정: 2029년 11월 중순 (예년 11/15 패턴)" },
+            { edition: 2031, date: "2030-11-15", confirmed: false, label: "'31 마감 ~11/15", detail: "IEEE IV 2031 정규 논문 마감 추정: 2030년 11월 중순 (예년 11/15 패턴)" }
+          ]
+        },
+        "ITSC": {
+          items: [
+            { edition: 2026, date: "2026-03-01", confirmed: true, label: "'26 마감 3/1", detail: "IEEE ITSC 2026 (Naples) 정규·초청세션 논문 마감: 2026-03-01 (종료)" },
+            { edition: 2027, date: "2027-03-01", confirmed: true, label: "'27 마감 3/1", detail: "IEEE ITSC 2027 (Boston) 정규·특별세션 논문 마감: 2027-03-01 23:59 PT (공식 사이트 발표)" },
+            { edition: 2028, date: "2028-03-01", confirmed: false, label: "'28 마감 ~3/1", detail: "IEEE ITSC 2028 (Tokyo) 정규 논문 마감 추정: 2028년 3월 1일경 (매년 3/1 패턴)" },
+            { edition: 2029, date: "2029-03-01", confirmed: false, label: "'29 마감 ~3/1", detail: "IEEE ITSC 2029 정규 논문 마감 추정: 2029년 3월 1일경 (매년 3/1 패턴)" },
+            { edition: 2030, date: "2030-03-01", confirmed: false, label: "'30 마감 ~3/1", detail: "IEEE ITSC 2030 정규 논문 마감 추정: 2030년 3월 1일경 (매년 3/1 패턴)" }
+          ]
+        },
+        "UR": {
+          items: [
+            { edition: 2026, date: "2026-02-25", confirmed: false, label: "'26 마감 ~2–3월", detail: "UR 2026 (Osaka) 논문 투고 마감: 2026년 2월 말~3월 초 (종료)" },
+            { edition: 2027, date: "2027-02-25", confirmed: false, label: "'27 마감 ~2–3월", detail: "UR 2027 (Genoa, 7/7–10) 정규 논문 마감 추정: 2027년 2월 중하순~3월 초 (예년 2–3월 패턴)" },
+            { edition: 2028, date: "2028-02-25", confirmed: false, label: "'28 마감 ~2–3월", detail: "UR 2028 정규 논문 마감 추정: 2028년 2월 중하순~3월 초 (예년 패턴)" },
+            { edition: 2029, date: "2029-02-25", confirmed: false, label: "'29 마감 ~2–3월", detail: "UR 2029 정규 논문 마감 추정: 2029년 2월 중하순~3월 초 (예년 패턴)" },
+            { edition: 2030, date: "2030-02-25", confirmed: false, label: "'30 마감 ~2–3월", detail: "UR 2030 정규 논문 마감 추정: 2030년 2월 중하순~3월 초 (예년 패턴)" }
+          ]
+        },
+        "ICCAS": {
+          items: [
+            { edition: 2026, date: "2026-05-31", confirmed: true, label: "'26 마감 5/31", detail: "ICCAS 2026 (Sapporo) 정규 논문 투고 마감: 2026-05-31 (종료)" },
+            { edition: 2027, date: "2027-05-31", confirmed: true, label: "'27 마감 5/31", detail: "ICCAS 2027 (Jeju) 정규·Late Result 논문 투고 마감: 2027-05-31 (공식 안내 기준)" },
+            { edition: 2028, date: "2028-05-31", confirmed: false, label: "'28 마감 ~5월 말", detail: "ICCAS 2028 논문 마감 추정: 2028년 5월 말경 (매년 5월 말~6월 초 패턴)" },
+            { edition: 2029, date: "2029-05-31", confirmed: false, label: "'29 마감 ~5월 말", detail: "ICCAS 2029 논문 마감 추정: 2029년 5월 말경 (예년 패턴)" },
+            { edition: 2030, date: "2030-05-31", confirmed: false, label: "'30 마감 ~5월 말", detail: "ICCAS 2030 논문 마감 추정: 2030년 5월 말경 (예년 패턴)" }
+          ]
+        },
+        "OCEANS Americas": {
+          items: [
+            { edition: 2026, date: "2026-05-04", confirmed: true, label: "'26 초록 5/4", detail: "OCEANS 2026 Monterey 초록 투고 마감: 2026-05-04 (종료)" },
+            { edition: 2027, date: "2027-04-25", confirmed: false, label: "'27 초록 ~4–5월", detail: "OCEANS 2027 Anchorage (9/13–16) 초록 마감 추정: 2027년 4월 하순~5월 초 (개최 약 4.5개월 전 패턴)" },
+            { edition: 2028, date: "2028-04-25", confirmed: false, label: "'28 초록 ~4–5월", detail: "OCEANS 2028 San Diego (9/18–22) 초록 마감 추정: 2028년 4월 하순~5월 초" },
+            { edition: 2029, date: "2029-04-25", confirmed: false, label: "'29 초록 ~4–5월", detail: "OCEANS Americas 2029 초록 마감 추정: 2029년 4월 하순~5월 초 (예년 9–10월 개최 기준)" },
+            { edition: 2030, date: "2030-04-25", confirmed: false, label: "'30 초록 ~4–5월", detail: "OCEANS Americas 2030 초록 마감 추정: 2030년 4월 하순~5월 초 (예년 9–10월 개최 기준)" }
+          ]
+        },
+        "OCEANS Europe / APAC": {
+          prior2026Tooltip: "초록 투고 마감: 2025-12-22 (종료)",
+          items: [
+            { edition: 2027, date: "2027-01-15", confirmed: true, label: "'27 초록 1/15", detail: "OCEANS 2027 Aberdeen (6/21–24) 초록 투고 마감: 2027-01-15 (공식 홈페이지 발표)" },
+            { edition: 2028, date: "2027-11-05", confirmed: false, label: "'28 초록 ~11월", detail: "OCEANS 2028 Adelaide (4/3–6) 초록 마감 추정: 2027년 11월 초중순 (4월 초 개최 기준 약 5개월 전)" },
+            { edition: 2029, date: "2029-01-15", confirmed: false, label: "'29 초록 ~1월", detail: "OCEANS Europe/APAC 2029 초록 마감 추정: 2029년 1월경 (예년 5–6월 개최 기준 약 5개월 전)" },
+            { edition: 2030, date: "2030-01-15", confirmed: false, label: "'30 초록 ~1월", detail: "OCEANS Europe/APAC 2030 초록 마감 추정: 2030년 1월경 (예년 5–6월 개최 기준 약 5개월 전)" }
+          ]
+        },
+        "CVPR": {
+          prior2026Tooltip: "투고 마감: 2025년 11월 중순 (종료)",
+          items: [
+            { edition: 2027, date: "2026-11-16", confirmed: true, label: "'27 마감 11/16", detail: "CVPR 2027 (Seattle) 투고 마감(종료): 초록 등록 2026-11-10 · 본문 2026-11-16 AoE" },
+            { edition: 2028, date: "2027-11-15", confirmed: false, label: "'28 마감 ~11월 중순", detail: "CVPR 2028 (San Antonio) 본문 마감 추정: 2027년 11월 중순 (매년 11월 둘째~셋째 주 고정 패턴)" },
+            { edition: 2029, date: "2028-11-15", confirmed: false, label: "'29 마감 ~11월 중순", detail: "CVPR 2029 (Los Angeles) 본문 마감 추정: 2028년 11월 중순 (매년 11월 중순 패턴)" },
+            { edition: 2030, date: "2029-11-15", confirmed: false, label: "'30 마감 ~11월 중순", detail: "CVPR 2030 (Denver) 본문 마감 추정: 2029년 11월 중순 (매년 11월 중순 패턴)" },
+            { edition: 2031, date: "2030-11-15", confirmed: false, label: "'31 마감 ~11월 중순", detail: "CVPR 2031 본문 마감 추정: 2030년 11월 중순 (매년 11월 중순 패턴)" }
+          ]
+        },
+        "WACV": {
+          prior2026Tooltip: "투고 마감: 2025년 7월(1차) · 9월(2차) (종료)",
+          items: [
+            { edition: 2027, date: "2026-08-28", confirmed: true, label: "'27 마감 6·8월", detail: "WACV 2027 (Lake Buena Vista) 투고 마감(종료): 1차 2026-06-26 · 2차 2026-08-28 AoE" },
+            { edition: 2028, date: "2027-08-25", confirmed: false, label: "'28 마감 ~7–9월", detail: "WACV 2028 (Waikoloa) 본문 마감 추정: 1차 2027년 6–7월 · 2차 8–9월경 (2라운드 심사 패턴)" },
+            { edition: 2029, date: "2028-08-25", confirmed: false, label: "'29 마감 ~7–9월", detail: "WACV 2029 (Waikoloa) 본문 마감 추정: 1차 2028년 6–7월 · 2차 8–9월경" },
+            { edition: 2030, date: "2029-08-25", confirmed: false, label: "'30 마감 ~7–9월", detail: "WACV 2030 (Waikoloa) 본문 마감 추정: 1차 2029년 6–7월 · 2차 8–9월경" },
+            { edition: 2031, date: "2030-08-25", confirmed: false, label: "'31 마감 ~7–9월", detail: "WACV 2031 본문 마감 추정: 1차 2030년 6–7월 · 2차 8–9월경" }
+          ]
+        },
+        "BMVC": {
+          items: [
+            { edition: 2026, date: "2026-05-29", confirmed: true, label: "'26 마감 5/29", detail: "BMVC 2026 (Lancaster) 투고 마감: 초록 2026-05-22 · 본문 2026-05-29 AoE (종료)" },
+            { edition: 2027, date: "2027-05-25", confirmed: false, label: "'27 마감 ~5월 말", detail: "BMVC 2027 본문 마감 추정: 2027년 5월 중하순 (예년 5월 패턴)" },
+            { edition: 2028, date: "2028-05-25", confirmed: false, label: "'28 마감 ~5월 말", detail: "BMVC 2028 본문 마감 추정: 2028년 5월 중하순 (예년 5월 패턴)" },
+            { edition: 2029, date: "2029-05-25", confirmed: false, label: "'29 마감 ~5월 말", detail: "BMVC 2029 본문 마감 추정: 2029년 5월 중하순 (예년 5월 패턴)" },
+            { edition: 2030, date: "2030-05-25", confirmed: false, label: "'30 마감 ~5월 말", detail: "BMVC 2030 본문 마감 추정: 2030년 5월 중하순 (예년 5월 패턴)" }
+          ]
+        },
+        "ICCV": {
+          items: [
+            { edition: 2027, date: "2027-03-07", confirmed: false, label: "'27 마감 ~3월 초", detail: "ICCV 2027 (Hong Kong, 10/3–7) 본문 마감 추정: 2027년 3월 초 (홀수 해 격년 개최 · 예년 3월 첫째~둘째 주 패턴)" },
+            { edition: 2029, date: "2029-03-07", confirmed: false, label: "'29 마감 ~3월 초", detail: "ICCV 2029 본문 마감 추정: 2029년 3월 초 (홀수 해 격년 개최 패턴)" }
+          ]
+        },
+        "ECCV": {
+          items: [
+            { edition: 2026, date: "2026-03-05", confirmed: true, label: "'26 마감 3/5", detail: "ECCV 2026 (Malmö) 투고 마감: 논문 등록 2026-02-26 · 본문 2026-03-05 (짝수 해 격년 · 종료)" },
+            { edition: 2028, date: "2028-03-06", confirmed: false, label: "'28 마감 ~3월 초", detail: "ECCV 2028 본문 마감 추정: 2028년 3월 초 (짝수 해 격년 개최 패턴)" },
+            { edition: 2030, date: "2030-03-06", confirmed: false, label: "'30 마감 ~3월 초", detail: "ECCV 2030 본문 마감 추정: 2030년 3월 초 (짝수 해 격년 개최 패턴)" }
+          ]
+        },
+        "3DV": {
+          prior2026Tooltip: "투고 마감: 2025년 8월 중하순 (종료)",
+          items: [
+            { edition: 2027, date: "2026-08-28", confirmed: true, label: "'27 마감 8/28", detail: "3DV 2027 (Thessaloniki) 본문 투고 마감: 2026-08-28 AoE (종료)" },
+            { edition: 2028, date: "2027-08-25", confirmed: false, label: "'28 마감 ~8월 말", detail: "3DV 2028 본문 마감 추정: 2027년 8월 중하순 (전년도 8월 마감 패턴)" },
+            { edition: 2029, date: "2028-08-25", confirmed: false, label: "'29 마감 ~8월 말", detail: "3DV 2029 본문 마감 추정: 2028년 8월 중하순 (예년 패턴)" },
+            { edition: 2030, date: "2029-08-25", confirmed: false, label: "'30 마감 ~8월 말", detail: "3DV 2030 본문 마감 추정: 2029년 8월 중하순 (예년 패턴)" },
+            { edition: 2031, date: "2030-08-25", confirmed: false, label: "'31 마감 ~8월 말", detail: "3DV 2031 본문 마감 추정: 2030년 8월 중하순 (예년 패턴)" }
+          ]
+        },
+        "ISMAR": {
+          items: [
+            { edition: 2026, date: "2026-03-16", confirmed: true, label: "'26 마감 3/16", detail: "ISMAR 2026 (Bari) 투고 마감: 초록 2026-03-09 · 본문 2026-03-16 AoE (종료)" },
+            { edition: 2027, date: "2027-03-16", confirmed: false, label: "'27 마감 ~3월 중순", detail: "ISMAR 2027 (Kobe) 본문 마감 추정: 2027년 3월 중순 (통합/TVCG 트랙 기준 · 별도 Conf/Short 트랙은 4–5월경)" },
+            { edition: 2028, date: "2028-03-16", confirmed: false, label: "'28 마감 ~3월 중순", detail: "ISMAR 2028 (Cyprus) 본문 마감 추정: 2028년 3월 중순 (예년 3월 중순 패턴)" },
+            { edition: 2029, date: "2029-03-16", confirmed: false, label: "'29 마감 ~3월 중순", detail: "ISMAR 2029 (Canada) 본문 마감 추정: 2029년 3월 중순 (예년 3월 중순 패턴)" },
+            { edition: 2030, date: "2030-03-16", confirmed: false, label: "'30 마감 ~3월 중순", detail: "ISMAR 2030 본문 마감 추정: 2030년 3월 중순 (예년 3월 중순 패턴)" }
+          ]
+        },
+        "SIGGRAPH Asia": {
+          items: [
+            { edition: 2026, date: "2026-05-12", confirmed: true, label: "'26 마감 5/12", detail: "SIGGRAPH Asia 2026 (Kuala Lumpur) Technical Papers 마감: 2026-05-12 (종료)" },
+            { edition: 2027, date: "2027-05-15", confirmed: false, label: "'27 마감 ~5월 중순", detail: "SIGGRAPH Asia 2027 (Tokyo) Technical Papers 마감 추정: 2027년 5월 중순 (매년 5월 중순 패턴)" },
+            { edition: 2028, date: "2028-05-15", confirmed: false, label: "'28 마감 ~5월 중순", detail: "SIGGRAPH Asia 2028 Technical Papers 마감 추정: 2028년 5월 중순 (예년 패턴)" },
+            { edition: 2029, date: "2029-05-15", confirmed: false, label: "'29 마감 ~5월 중순", detail: "SIGGRAPH Asia 2029 Technical Papers 마감 추정: 2029년 5월 중순 (예년 패턴)" },
+            { edition: 2030, date: "2030-05-15", confirmed: false, label: "'30 마감 ~5월 중순", detail: "SIGGRAPH Asia 2030 Technical Papers 마감 추정: 2030년 5월 중순 (예년 패턴)" }
+          ]
+        },
+        "ICLR": {
+          prior2026Tooltip: "투고 마감: 2025년 9월 말~10월 초 (종료)",
+          items: [
+            { edition: 2027, date: "2026-09-25", confirmed: true, label: "'27 마감 9/25", detail: "ICLR 2027 (San Francisco) 투고 마감(종료): 초록 2026-09-18 · 본문 2026-09-25 AoE" },
+            { edition: 2028, date: "2027-09-28", confirmed: false, label: "'28 마감 ~9월 말", detail: "ICLR 2028 본문 마감 추정: 2027년 9월 하순~10월 초 (매년 9월 말–10월 초 패턴)" },
+            { edition: 2029, date: "2028-09-28", confirmed: false, label: "'29 마감 ~9월 말", detail: "ICLR 2029 본문 마감 추정: 2028년 9월 하순~10월 초 (예년 패턴)" },
+            { edition: 2030, date: "2029-09-28", confirmed: false, label: "'30 마감 ~9월 말", detail: "ICLR 2030 본문 마감 추정: 2029년 9월 하순~10월 초 (예년 패턴)" },
+            { edition: 2031, date: "2030-09-28", confirmed: false, label: "'31 마감 ~9월 말", detail: "ICLR 2031 본문 마감 추정: 2030년 9월 하순~10월 초 (예년 패턴)" }
+          ]
+        },
+        "ICML": {
+          items: [
+            { edition: 2026, date: "2026-01-28", confirmed: true, label: "'26 마감 1/28", detail: "ICML 2026 (Seoul) 투고 마감: 초록 2026-01-23 · 본문 2026-01-28 AoE (종료)" },
+            { edition: 2027, date: "2027-01-22", confirmed: true, label: "'27 마감 1/22", detail: "ICML 2027 (Rio de Janeiro) 투고 마감: 초록 2027-01-14 · 본문 2027-01-22 AoE (공식 발표 기준)" },
+            { edition: 2028, date: "2028-01-25", confirmed: false, label: "'28 마감 ~1월 말", detail: "ICML 2028 본문 마감 추정: 2028년 1월 하순경 (매년 1월 하순~2월 초 패턴)" },
+            { edition: 2029, date: "2029-01-25", confirmed: false, label: "'29 마감 ~1월 말", detail: "ICML 2029 본문 마감 추정: 2029년 1월 하순경 (예년 패턴)" },
+            { edition: 2030, date: "2030-01-25", confirmed: false, label: "'30 마감 ~1월 말", detail: "ICML 2030 본문 마감 추정: 2030년 1월 하순경 (예년 패턴)" }
+          ]
+        },
+        "NeurIPS": {
+          items: [
+            { edition: 2026, date: "2026-05-06", confirmed: true, label: "'26 마감 5/6", detail: "NeurIPS 2026 (Sydney) 투고 마감: 초록 2026-05-04 · 본문 2026-05-06 AoE (종료)" },
+            { edition: 2027, date: "2027-05-14", confirmed: false, label: "'27 마감 ~5월 중순", detail: "NeurIPS 2027 (Europe) 본문 마감 추정: 2027년 5월 초~중순 (매년 5월 첫째~셋째 주 패턴)" },
+            { edition: 2028, date: "2028-05-14", confirmed: false, label: "'28 마감 ~5월 중순", detail: "NeurIPS 2028 (Western US) 본문 마감 추정: 2028년 5월 초~중순 (예년 패턴)" },
+            { edition: 2029, date: "2029-05-14", confirmed: false, label: "'29 마감 ~5월 중순", detail: "NeurIPS 2029 본문 마감 추정: 2029년 5월 초~중순 (예년 패턴)" },
+            { edition: 2030, date: "2030-05-14", confirmed: false, label: "'30 마감 ~5월 중순", detail: "NeurIPS 2030 본문 마감 추정: 2030년 5월 초~중순 (예년 패턴)" }
+          ]
+        },
+        "AAAI": {
+          prior2026Tooltip: "투고 마감: 2025년 8월 초 (종료)",
+          items: [
+            { edition: 2027, date: "2026-07-28", confirmed: true, label: "'27 마감 7/28", detail: "AAAI 2027 (Montréal) 투고 마감(종료): 초록 2026-07-21 · 본문 2026-07-28 AoE" },
+            { edition: 2028, date: "2027-08-05", confirmed: false, label: "'28 마감 ~7–8월", detail: "AAAI 2028 본문 마감 추정: 2027년 7월 말~8월 중순 (전년도 여름 마감 패턴)" },
+            { edition: 2029, date: "2028-08-05", confirmed: false, label: "'29 마감 ~7–8월", detail: "AAAI 2029 본문 마감 추정: 2028년 7월 말~8월 중순 (예년 패턴)" },
+            { edition: 2030, date: "2029-08-05", confirmed: false, label: "'30 마감 ~7–8월", detail: "AAAI 2030 본문 마감 추정: 2029년 7월 말~8월 중순 (예년 패턴)" },
+            { edition: 2031, date: "2030-08-05", confirmed: false, label: "'31 마감 ~7–8월", detail: "AAAI 2031 본문 마감 추정: 2030년 7월 말~8월 중순 (예년 패턴)" }
+          ]
+        },
+        "AAMAS": {
+          prior2026Tooltip: "투고 마감: 2025년 10월 초 (종료)",
+          items: [
+            { edition: 2027, date: "2026-10-08", confirmed: true, label: "'27 마감 10/8", detail: "AAMAS 2027 (Hanoi) 투고 마감(종료): 초록 2026-10-01 · 본문 2026-10-08 AoE" },
+            { edition: 2028, date: "2027-10-08", confirmed: false, label: "'28 마감 ~10월 초", detail: "AAMAS 2028 본문 마감 추정: 2027년 10월 초중순 (매년 10월 초 패턴)" },
+            { edition: 2029, date: "2028-10-08", confirmed: false, label: "'29 마감 ~10월 초", detail: "AAMAS 2029 본문 마감 추정: 2028년 10월 초중순 (예년 패턴)" },
+            { edition: 2030, date: "2029-10-08", confirmed: false, label: "'30 마감 ~10월 초", detail: "AAMAS 2030 본문 마감 추정: 2029년 10월 초중순 (예년 패턴)" },
+            { edition: 2031, date: "2030-10-08", confirmed: false, label: "'31 마감 ~10월 초", detail: "AAMAS 2031 본문 마감 추정: 2030년 10월 초중순 (예년 패턴)" }
+          ]
+        }
+      };
+
+      const startTimelineYear = years[0];
+      const dateToRawX = (isoDate) => {
+        const [yStr, mStr, dStr] = isoDate.split("-");
+        const y = Number(yStr);
+        const m = Number(mStr);
+        const d = Number(dStr);
+        const startOfYear = Date.UTC(y, 0, 1);
+        const endOfYear = Date.UTC(y + 1, 0, 1);
+        const target = Date.UTC(y, m - 1, d, 12);
+        const fraction = (target - startOfYear) / (endOfYear - startOfYear);
+        return ((y - startTimelineYear) + fraction) * yearSpanPct;
+      };
+
+      const extractLaneKey = (lane) => {
+        const nameEl = lane.querySelector(".lane-name");
+        if (!nameEl) return "";
+        const clone = nameEl.cloneNode(true);
+        clone.querySelectorAll(".main-conference-badge").forEach((el) => el.remove());
+        clone.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+        return (clone.textContent || "").replace(/\s+/g, " ").trim();
+      };
+
+      const appendTooltip = (card, note) => {
+        if (!card || !note) return;
+        const existing = card.getAttribute("title");
+        card.setAttribute("title", existing ? `${existing} · ${note}` : note);
+      };
+
+      const allDeadlineEntries = [];
+
+      timeline.querySelectorAll(".timeline-lane").forEach((lane) => {
+        const track = lane.querySelector(".timeline-track");
+        if (!track) return;
+        const laneKey = extractLaneKey(lane);
+        const schedule = CONFERENCE_DEADLINES[laneKey];
+        if (!schedule) return;
+
+        const laneCardsByYear = new Map();
+        Array.from(track.querySelectorAll(".timeline-event")).forEach((card) => {
+          const y = Number(card.dataset.year);
+          if (Number.isFinite(y)) laneCardsByYear.set(y, card);
+        });
+
+        if (schedule.prior2026Tooltip && laneCardsByYear.has(2026)) {
+          appendTooltip(laneCardsByYear.get(2026), schedule.prior2026Tooltip);
+        }
+
+        const tooltipsByEdition = new Map();
+        schedule.items.forEach((item) => {
+          const list = tooltipsByEdition.get(item.edition) || [];
+          list.push(item.detail);
+          tooltipsByEdition.set(item.edition, list);
+
+          const rawX = dateToRawX(item.date);
+          if (!Number.isFinite(rawX) || rawX < 0 || rawX > 100) return;
+
+          const dlYearIndex = Math.min(totalYears - 1, Math.max(0, Math.floor(rawX / yearSpanPct)));
+          const status = item.date <= REFERENCE_DATE
+            ? "past"
+            : (item.confirmed ? "confirmed" : "estimated");
+
+          const spanEl = document.createElement("div");
+          spanEl.className = `deadline-span ${status}`;
+          spanEl.setAttribute("aria-hidden", "true");
+          track.appendChild(spanEl);
+
+          const markerEl = document.createElement("div");
+          markerEl.className = `deadline-marker ${status}`;
+          markerEl.setAttribute("tabindex", "0");
+          markerEl.setAttribute("role", "note");
+          markerEl.setAttribute("aria-label", item.detail);
+          markerEl.title = item.detail;
+
+          const pinEl = document.createElement("span");
+          pinEl.className = "deadline-pin";
+          pinEl.setAttribute("aria-hidden", "true");
+
+          const stemEl = document.createElement("span");
+          stemEl.className = "deadline-stem";
+          stemEl.setAttribute("aria-hidden", "true");
+
+          const pillEl = document.createElement("span");
+          pillEl.className = "deadline-pill";
+          pillEl.textContent = item.label;
+
+          markerEl.append(pinEl, stemEl, pillEl);
+          track.appendChild(markerEl);
+
+          const targetCard = laneCardsByYear.get(item.edition) || null;
+          const spanEndRawX = item.spanEndDate ? dateToRawX(item.spanEndDate) : null;
+
+          allDeadlineEntries.push({
+            track,
+            item,
+            rawX,
+            dlYearIndex,
+            status,
+            spanEl,
+            markerEl,
+            pillEl,
+            targetCard,
+            spanEndRawX
+          });
+        });
+
+        tooltipsByEdition.forEach((notes, edition) => {
+          const card = laneCardsByYear.get(edition);
+          if (card) appendTooltip(card, notes.join(" / "));
+        });
       });
 
       const currentYear = new Date().getFullYear();
@@ -1694,6 +2298,8 @@
       }
 
       let pastCollapsed = pastYears.length > 0;
+      let deadlinesVisible = true;
+      const toggleDeadlinesBtn = document.getElementById("toggle-deadlines");
 
       const clampEventsToYears = () => {
         const collapsedCount = pastCollapsed ? pastYearCount : 0;
@@ -1721,7 +2327,52 @@
           const minimum = yearIndex * yearWidth + eventWidth / 2 + inset;
           const maximum = (yearIndex + 1) * yearWidth - eventWidth / 2 - inset;
           const desired = effectivePosition / 100 * trackWidth;
-          event.style.left = `${minimum <= maximum ? Math.max(minimum, Math.min(maximum, desired)) : (yearIndex + .5) * yearWidth}px`;
+          const clampedLeft = minimum <= maximum ? Math.max(minimum, Math.min(maximum, desired)) : (yearIndex + .5) * yearWidth;
+          event.dataset.clampedLeft = String(clampedLeft);
+          event.style.left = `${clampedLeft}px`;
+        });
+
+        if (!deadlinesVisible) return;
+
+        const rawToTrackPx = (rawPct, trackWidth) => {
+          const effPct = collapsedCount > 0
+            ? ((rawPct - collapsedSpanPct) / visibleSpanPct) * 100
+            : rawPct;
+          return (effPct / 100) * trackWidth;
+        };
+
+        allDeadlineEntries.forEach((entry) => {
+          const trackWidth = entry.track.clientWidth;
+          if (!trackWidth) return;
+
+          if (!entry.spanEl.classList.contains("is-collapsed-span")) {
+            const startPx = Math.max(0, rawToTrackPx(entry.rawX, trackWidth));
+            let endPx = startPx;
+            if (entry.spanEndRawX !== null) {
+              endPx = Math.min(trackWidth, rawToTrackPx(entry.spanEndRawX, trackWidth));
+            } else if (entry.targetCard && Number(entry.targetCard.dataset.yearIndex) >= collapsedCount) {
+              endPx = Number.parseFloat(entry.targetCard.dataset.clampedLeft || "0");
+            } else if (entry.item.edition > years[totalYears - 1]) {
+              endPx = trackWidth;
+            }
+            const widthPx = Math.max(0, endPx - startPx);
+            entry.spanEl.style.left = `${startPx}px`;
+            entry.spanEl.style.width = `${widthPx}px`;
+          }
+
+          if (entry.markerEl.classList.contains("is-collapsed-deadline")) return;
+
+          const pinX = Math.max(6, Math.min(trackWidth - 6, rawToTrackPx(entry.rawX, trackWidth)));
+          entry.markerEl.style.left = `${pinX}px`;
+
+          const pillWidth = entry.pillEl.offsetWidth || 70;
+          const half = pillWidth / 2;
+          const minCenter = half + 3;
+          const maxCenter = Math.max(minCenter, trackWidth - half - 3);
+          const clampedCenter = Math.max(minCenter, Math.min(maxCenter, pinX));
+          const maxReach = Math.max(0, half - 5);
+          const offset = Math.max(-maxReach, Math.min(maxReach, clampedCenter - pinX));
+          entry.pillEl.style.setProperty("--pill-offset", `${Math.round(offset)}px`);
         });
       };
 
@@ -1750,6 +2401,20 @@
           event.classList.toggle("is-visible-event", !isHidden);
         });
 
+        allDeadlineEntries.forEach((entry) => {
+          const isMarkerHidden = pastCollapsed && entry.dlYearIndex < collapsedCount;
+          entry.markerEl.classList.toggle("is-collapsed-deadline", isMarkerHidden);
+
+          let endYearIndex = totalYears;
+          if (entry.spanEndRawX !== null) {
+            endYearIndex = Math.floor(entry.spanEndRawX / yearSpanPct);
+          } else if (entry.targetCard) {
+            endYearIndex = Number(entry.targetCard.dataset.yearIndex);
+          }
+          const isSpanHidden = pastCollapsed && endYearIndex < collapsedCount;
+          entry.spanEl.classList.toggle("is-collapsed-span", isSpanHidden);
+        });
+
         yearJumpButtons.forEach((btn) => {
           const year = Number(btn.dataset.year);
           const isCollapsed = pastCollapsed && pastYears.includes(year);
@@ -1770,6 +2435,16 @@
 
         requestAnimationFrame(clampEventsToYears);
       };
+
+      if (toggleDeadlinesBtn) {
+        toggleDeadlinesBtn.addEventListener("click", () => {
+          deadlinesVisible = !deadlinesVisible;
+          timeline.classList.toggle("hide-deadlines", !deadlinesVisible);
+          toggleDeadlinesBtn.setAttribute("aria-pressed", String(deadlinesVisible));
+          toggleDeadlinesBtn.textContent = deadlinesVisible ? "◆ 제출 마감 표시" : "◇ 제출 마감 보기";
+          requestAnimationFrame(clampEventsToYears);
+        });
+      }
 
       if (togglePastBtn) {
         togglePastBtn.addEventListener("click", () => {
