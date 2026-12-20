@@ -356,12 +356,14 @@
     .timeline.past-collapsed .timeline-event.is-collapsed-event,
     .timeline.past-collapsed .timeline-event.past,
     .timeline.past-collapsed .deadline-marker.is-collapsed-deadline,
-    .timeline.past-collapsed .deadline-span.is-collapsed-span {
+    .timeline.past-collapsed .deadline-span.is-collapsed-span,
+    .timeline.past-collapsed .deadline-link.is-collapsed-link {
       display: none;
     }
 
     .timeline.hide-deadlines .deadline-marker,
-    .timeline.hide-deadlines .deadline-span {
+    .timeline.hide-deadlines .deadline-span,
+    .timeline.hide-deadlines .deadline-link {
       display: none !important;
     }
 
@@ -622,7 +624,7 @@
     }
 
     .timeline-lane {
-      min-height: 76px;
+      min-height: 80px;
       border-bottom: 1px solid #edf1ee;
     }
 
@@ -636,7 +638,7 @@
 
     .timeline-lane.main-conference {
       --track-y: 31px;
-      min-height: 80px;
+      min-height: 84px;
       margin: 2px 0;
       overflow: clip;
       background: linear-gradient(90deg, #eaf7ef, #f8fcf9);
@@ -806,7 +808,7 @@
       top: calc(var(--track-y) + 4px);
       left: 0;
       width: 0;
-      height: 22px;
+      height: 25px;
       transform: translateX(-50%);
       pointer-events: none;
     }
@@ -814,7 +816,7 @@
     .deadline-pill {
       position: absolute;
       z-index: 4;
-      top: calc(var(--track-y) + 26px);
+      top: calc(var(--track-y) + 29px);
       left: var(--pill-offset, 0px);
       transform: translateX(-50%);
       display: inline-flex;
@@ -829,6 +831,87 @@
       white-space: nowrap;
       box-shadow: 0 1px 3px rgba(24, 34, 29, .06);
       transition: box-shadow .15s ease, filter .15s ease;
+    }
+
+    .deadline-link {
+      --link-color: rgba(184, 109, 20, .68);
+      position: absolute;
+      z-index: 2;
+      box-sizing: border-box;
+      border-bottom: 1.8px solid var(--link-color);
+      border-right: 1.8px solid var(--link-color);
+      border-bottom-right-radius: 10px;
+      pointer-events: none;
+      transition: border-color .15s ease, opacity .15s ease;
+    }
+
+    .deadline-link::after {
+      content: "";
+      position: absolute;
+      right: -4.4px;
+      top: -4px;
+      width: 0;
+      height: 0;
+      border-left: 3.5px solid transparent;
+      border-right: 3.5px solid transparent;
+      border-bottom: 5px solid var(--link-color);
+      transition: border-bottom-color .15s ease;
+    }
+
+    .deadline-link.confirmed {
+      --link-color: rgba(200, 75, 23, .82);
+    }
+
+    .deadline-link.estimated {
+      --link-color: rgba(184, 109, 20, .66);
+    }
+
+    .deadline-link.past {
+      --link-color: rgba(138, 150, 143, .52);
+    }
+
+    .deadline-link.is-open-right {
+      border-right: 0;
+      border-bottom-right-radius: 0;
+      border-bottom-style: dashed;
+    }
+
+    .deadline-link.is-open-right::after {
+      top: auto;
+      right: -1px;
+      bottom: -4.3px;
+      border-left: 5px solid var(--link-color);
+      border-top: 3.5px solid transparent;
+      border-bottom: 3.5px solid transparent;
+      border-right: 0;
+    }
+
+    .deadline-link.is-linked-hover {
+      --link-color: #c84b17;
+      z-index: 5;
+      border-bottom-width: 2.2px;
+      border-right-width: 2.2px;
+    }
+
+    .deadline-link.estimated.is-linked-hover {
+      --link-color: #b4690e;
+    }
+
+    .timeline-event.is-linked-hover {
+      box-shadow:
+        0 0 0 2.5px rgba(191, 114, 24, .45),
+        0 5px 14px rgba(24, 78, 58, .16);
+      filter: brightness(.98);
+    }
+
+    .deadline-marker.is-linked-hover .deadline-pin {
+      z-index: 8;
+      transform: translate(-50%, -50%) rotate(45deg) scale(1.25);
+    }
+
+    .deadline-marker.is-linked-hover .deadline-pill {
+      z-index: 9;
+      box-shadow: 0 3px 10px rgba(24, 34, 29, .18);
     }
 
     .deadline-marker.confirmed .deadline-pin {
@@ -2272,6 +2355,29 @@
           const targetCard = laneCardsByYear.get(item.edition) || null;
           const spanEndRawX = item.spanEndDate ? dateToRawX(item.spanEndDate) : null;
 
+          let linkEl = null;
+          if (spanEndRawX === null) {
+            linkEl = document.createElement("div");
+            linkEl.className = `deadline-link ${status}`;
+            linkEl.setAttribute("aria-hidden", "true");
+            track.appendChild(linkEl);
+          }
+
+          const setLinkedHover = (active) => {
+            markerEl.classList.toggle("is-linked-hover", active);
+            if (linkEl) linkEl.classList.toggle("is-linked-hover", active);
+            if (targetCard) targetCard.classList.toggle("is-linked-hover", active);
+          };
+
+          markerEl.addEventListener("mouseenter", () => setLinkedHover(true));
+          markerEl.addEventListener("mouseleave", () => setLinkedHover(false));
+          markerEl.addEventListener("focus", () => setLinkedHover(true));
+          markerEl.addEventListener("blur", () => setLinkedHover(false));
+          if (targetCard) {
+            targetCard.addEventListener("mouseenter", () => setLinkedHover(true));
+            targetCard.addEventListener("mouseleave", () => setLinkedHover(false));
+          }
+
           allDeadlineEntries.push({
             track,
             item,
@@ -2279,6 +2385,7 @@
             dlYearIndex,
             status,
             spanEl,
+            linkEl,
             markerEl,
             pillEl,
             targetCard,
@@ -2432,6 +2539,56 @@
           const maxReach = Math.max(0, half - 5);
           const offset = Math.max(-maxReach, Math.min(maxReach, clampedCenter - pinX));
           entry.pillEl.style.setProperty("--pill-offset", `${Math.round(offset)}px`);
+
+          if (entry.linkEl && !entry.linkEl.classList.contains("is-collapsed-link")) {
+            const pillCenterX = pinX + Math.round(offset);
+            const pillRightX = pillCenterX + half;
+            const pillMidY = entry.pillEl.offsetTop + (entry.pillEl.offsetHeight || 16) / 2;
+
+            if (entry.targetCard && Number(entry.targetCard.dataset.yearIndex) >= collapsedCount) {
+              entry.linkEl.classList.remove("is-open-right");
+              const cardCenterX = Number.parseFloat(entry.targetCard.dataset.clampedLeft || "0");
+              const cardHalfW = (entry.targetCard.offsetWidth || 110) / 2;
+              const targetX = Math.min(
+                cardCenterX + cardHalfW - 10,
+                Math.max(cardCenterX, pillRightX + 14)
+              );
+              const trackRect = entry.track.getBoundingClientRect();
+              const cardRect = entry.targetCard.getBoundingClientRect();
+              const cardBottomY = cardRect.height
+                ? (cardRect.bottom - trackRect.top)
+                : (entry.pillEl.offsetTop - 6);
+              const linkTop = Math.round(cardBottomY + 2);
+              const linkHeight = Math.max(8, Math.round(pillMidY - linkTop));
+              const linkLeft = Math.round(pillRightX + 2);
+              const linkWidth = Math.max(0, Math.round(targetX - linkLeft));
+
+              if (linkWidth >= 8) {
+                entry.linkEl.style.display = "";
+                entry.linkEl.style.left = `${linkLeft}px`;
+                entry.linkEl.style.width = `${linkWidth}px`;
+                entry.linkEl.style.top = `${linkTop}px`;
+                entry.linkEl.style.height = `${linkHeight}px`;
+              } else {
+                entry.linkEl.style.display = "none";
+              }
+            } else if (entry.item.edition > years[totalYears - 1]) {
+              entry.linkEl.classList.add("is-open-right");
+              const linkLeft = Math.round(pillRightX + 2);
+              const linkWidth = Math.max(0, Math.round(trackWidth - linkLeft - 2));
+              if (linkWidth >= 10) {
+                entry.linkEl.style.display = "";
+                entry.linkEl.style.left = `${linkLeft}px`;
+                entry.linkEl.style.width = `${linkWidth}px`;
+                entry.linkEl.style.top = `${Math.round(pillMidY - 2)}px`;
+                entry.linkEl.style.height = "2px";
+              } else {
+                entry.linkEl.style.display = "none";
+              }
+            } else {
+              entry.linkEl.style.display = "none";
+            }
+          }
         });
       };
 
@@ -2472,6 +2629,9 @@
           }
           const isSpanHidden = pastCollapsed && endYearIndex < collapsedCount;
           entry.spanEl.classList.toggle("is-collapsed-span", isSpanHidden);
+          if (entry.linkEl) {
+            entry.linkEl.classList.toggle("is-collapsed-link", isMarkerHidden);
+          }
         });
 
         yearJumpButtons.forEach((btn) => {
