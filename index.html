@@ -320,8 +320,8 @@
     }
 
     .timeline-viewport {
-      overflow: auto;
-      max-height: calc(100vh - 84px);
+      overflow-x: auto;
+      overflow-y: hidden;
       padding: 0 18px 14px 0;
       cursor: grab;
     }
@@ -1355,7 +1355,7 @@
       .page { width: min(100% - 16px, 1480px); }
       .hero { padding: 14px 16px; }
       .timeline-toolbar { padding: 6px 10px; }
-      .timeline-viewport { max-height: 78vh; padding: 0 10px 14px 0; }
+      .timeline-viewport { padding: 0 10px 14px 0; }
       .timeline.past-collapsed { --collapsed-col: 40px; }
       .timeline-axis, .timeline-lane { grid-template-columns: 102px minmax(0, 1fr); }
       .timeline.past-collapsed .timeline-axis,
