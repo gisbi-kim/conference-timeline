@@ -2,9 +2,9 @@
 
 로보틱스와 CV·ML·AI 분야의 주요 학회 개최 일정과 지역을 한눈에 비교하는 정적 타임라인입니다.
 
-- 최근 부분 갱신: 2026년 12월 20일 (전체 일정의 일괄 재검증을 의미하지 않음)
+- 최근 부분 갱신: 2026년 12월 21일 (전체 일정의 일괄 재검증을 의미하지 않음)
 - 지역별 색상 구분
-- 각 학회 수평선 위 투고 마감일 마커(◆ 확정 마감 · ◇ 예년 패턴 기반 추정 마감) 및 리드타임 구간 표시
+- 각 학회 수평선 위 투고 마감일 마커(◆ 확정 마감 · ◇ 학회 공지 잠정일 또는 예년 기준 추정 마감) 및 리드타임 구간 표시
 - 종료된 일정 및 마감 회색 표시
 - 미공개 일정은 예년 개최 시기를 기준으로 TBA 배치
 - 해당 연도 홈페이지 또는 학회·개최기관의 공식 발표가 확인된 일정은 링크 활성화
@@ -87,3 +87,10 @@ ICLR 2027은 공식 본문이 여전히 California 및 venue 미공개로 안내
 - 29개 전체 학회(30개 행)의 수평선(horizontal track) 위에 각 회차 정규 논문(OCEANS는 초록, RSS 2027은 1·2단계) 투고 마감 시점 마커와 개최일까지의 리드타임 연결 구간을 추가했습니다.
 - 2026-12-20 기준 공식 CFP가 확인된 예정 마감일(OCEANS 2027 Aberdeen 초록 1/15, ICML 2027 1/22, IROS 2027 3/1, IEEE CASE 2027 3/1, ITSC 2027 3/1, RSS 2027 2단계 4/16, ICCAS 2027 5/31)은 실선 주황 마름모(◆)로, 이미 지난 마감일(HRI 2027 9/18, ICRA 2027 9/16, CVPR 2027 11/16, RSS 2027 1단계 12/4 등)은 종료(회색)로 구분합니다.
 - 공식 CFP 발표 전인 차기 회차 마감일(HRI 2028~2031 매년 9월 중하순 추정 등)은 다년간 역사적 투고 주기를 기준으로 점선 마름모(◇)와 `~` 표기로 추정 배치했으며, 툴바의 `◆ 제출 마감 표시` 버튼으로 표시 여부를 전환할 수 있습니다.
+
+## 2026-12-21 AIM 추가 및 IEEE CASE 일정 확인
+
+- IEEE CASE 바로 위에 IEEE/ASME International Conference on Advanced Intelligent Mechatronics(AIM)를 추가했습니다. OCEANS의 두 권역을 포함해 30개 학회, 31개 행입니다.
+- [AIM 2026](https://www.aim2026.com/)은 제노바 Magazzini del Cotone에서 7/7–10에 열렸고 일반·초청 논문은 3/24에 마감했습니다.
+- [AIM 2027](https://aim2027.com/)은 캘거리 The Westin Calgary에서 6/29–7/2에 열립니다. 일반·초청 논문 마감은 학회가 발표한 잠정일 1/26을 사용했습니다. [IEEE RAS 행사 페이지](https://www.ieee-ras.org/event/2027-ieee-asme-international-conference-on-advanced-intelligent-mechatronics-aim-69278/)에는 3/2로 기재되어 있습니다. 2028–2031년은 개최지 미확인으로 TBA를 표시하고 개최 시기는 7월경, 마감은 1월 말~3월 중으로 추정해 2월에 배치했습니다.
+- [IEEE CASE 2027](https://2027.ieeecase.org/)의 린츠 8/23–27 및 논문 마감 3/1을 확인했습니다. [IEEE CASE 2028](https://www.ieee-ras.org/event/2028-ieee-24th-international-conference-on-automation-science-and-engineering-case-71117/)은 University of Illinois Chicago(UIC)를 표시하고 3/1 마감을 IEEE RAS 공지 기준으로 갱신했습니다. 행사 페이지(8/13–17)와 [개최지 목록](https://www.ieee-ras.org/conferences-workshops/fully-sponsored/case/past-and-future-venues/)(8/16–20)의 날짜 차이는 별표로 유지했습니다.
