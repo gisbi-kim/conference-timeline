@@ -128,7 +128,7 @@
       color: var(--aprl-brand-ink);
       margin-right: auto;
     }
-    .aprl .mainline { padding-block: 10px; }
+    .aprl .mainline { flex-wrap: wrap; padding-block: 10px; }
     .aprl .lockup {
       display: flex;
       align-items: center;
@@ -177,6 +177,7 @@
     }
     .aprl .links {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 4px;
     }
@@ -1481,10 +1482,9 @@
       .page { padding: 14px 12px 44px; }
       .aprl .strip, .aprl .mainline { padding-left: 12px; padding-right: 12px; gap: 8px; }
       .aprl .strip a:not(.dgist):not(.keep-mobile) { display: none; }
-      .aprl .mainline { flex-wrap: wrap; gap: 8px; }
       .aprl .lockup img { width: 34px; height: 34px; border-radius: 9px; }
       .aprl strong { font-size: 18px; }
-      .aprl .links { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 4px; }
+      .aprl .links { width: 100%; justify-content: flex-start; gap: 4px; }
       .aprl .links a { font-size: 12px; padding: 6px 10px; }
       .aprl .links a.nav-cta { margin-left: 0; }
       .hero { padding: 18px 16px; border-radius: 18px; }
@@ -1567,6 +1567,7 @@
         <a href="#schedule" aria-current="page">학회 타임라인</a>
         <a href="#updates">업데이트 기록</a>
         <a href="https://gisbi-kim.github.io/jcr-robotics-rankings/" target="_blank" rel="noopener">JCR Robotics ↗</a>
+        <a class="nav-cta" href="https://gisbi-kim.github.io/icra-iros-globe/src/icra_iros_globe.html" target="_blank" rel="noopener noreferrer">ICRA/IROS Globe ↗</a>
         <a class="nav-cta" href="https://gisbi-kim.github.io/conference-explorers/" target="_blank" rel="noopener noreferrer">Conference Explorers ↗</a>
       </nav>
     </div>
